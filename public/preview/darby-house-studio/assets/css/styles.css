@@ -2338,6 +2338,13 @@ body[data-page="testimonials"] .section {
     border-top: 1px solid var(--line);
   }
 
+  .page-dock .btn-primary,
+  .page-dock .call-fab {
+    box-shadow:
+      0 0 0 5px rgba(13, 115, 119, 0.14),
+      0 8px 22px rgba(13, 115, 119, 0.42);
+  }
+
   .page-dock .call-fab {
     position: static;
     display: inline-flex;
