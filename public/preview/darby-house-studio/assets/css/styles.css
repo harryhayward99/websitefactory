@@ -2318,7 +2318,7 @@ body[data-page="testimonials"] .section {
   }
 
   body[data-page="projects"] {
-    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 
   .page-dock {
@@ -2331,9 +2331,9 @@ body[data-page="testimonials"] .section {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    min-height: 4.75rem;
-    padding: 0.65rem 1rem;
-    padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+    min-height: 5.5rem;
+    padding: 1rem 1rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
     background: var(--white);
     border-top: 1px solid var(--line);
   }
