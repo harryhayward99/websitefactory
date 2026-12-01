@@ -181,6 +181,45 @@
       "updatedAt": "2026-10-21T15:02:19.723Z"
     },
     {
+      "slug": "healing-muscles-northampton",
+      "status": "PREVIEW_READY",
+      "previewPath": "/preview/healing-muscles-northampton/index.html",
+      "contentHash": "dd64d9a34f12c025ce6c71f681708b62499c912dcbbc12ba1087de22be92e319",
+      "demo": false,
+      "instructionsVersion": "manual-adaptation",
+      "updatedAt": "2026-11-03"
+    },
+    {
+      "slug": "just-luv-it",
+      "status": "PREVIEW_READY",
+      "sheetStatus": "Preview ready",
+      "previewPath": "/preview/just-luv-it/index.html",
+      "template": {
+        "id": "just-luv-it-custom",
+        "version": "1.0.0"
+      },
+      "instructionsVersion": "manual-adaptation",
+      "contentHash": "17bcce54022cdd487a20ac6517960f1213112ca3e494159283a924cd4793d25a",
+      "demo": true,
+      "message": "",
+      "updatedAt": "2026-11-16T12:23:00.000Z"
+    },
+    {
+      "slug": "lexify-tuition",
+      "status": "PREVIEW_READY",
+      "sheetStatus": "Preview ready",
+      "previewPath": "/preview/lexify-tuition/index.html",
+      "template": {
+        "id": "lexify-custom",
+        "version": "1.0.0"
+      },
+      "instructionsVersion": "manual-adaptation",
+      "contentHash": "122777d1d1bf4aa04aa79301abe6a6a9a1c55c72ca62d9da0df57c41c9cb4198",
+      "demo": true,
+      "message": "",
+      "updatedAt": "2026-11-10T18:25:32.627Z"
+    },
+    {
       "slug": "maginnis-opticians",
       "status": "PREVIEW_READY",
       "sheetStatus": "Preview ready",
@@ -211,6 +250,30 @@
       "updatedAt": "2026-10-19T18:03:14.870Z"
     },
     {
+      "slug": "sophies-sports-massage",
+      "status": "PREVIEW_READY",
+      "previewPath": "/preview/sophies-sports-massage/index.html",
+      "demo": true,
+      "instructionsVersion": "manual-adaptation-tap",
+      "contentHash": "5aa5a51b649ef57ad6380c0d9dd47ee28e2e58e04bc3c9ee9dc26850c3914f63",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "slug": "southam-chiropractic",
+      "status": "PREVIEW_READY",
+      "sheetStatus": "Preview ready",
+      "previewPath": "/preview/southam-chiropractic/index.html",
+      "template": {
+        "id": "care-modern",
+        "version": "1.0.0"
+      },
+      "instructionsVersion": "manual-adaptation",
+      "contentHash": "3c97c270355c6d7da61961181209a95a3957e90cbcdd2140b259e34d0a820b56",
+      "demo": false,
+      "message": "",
+      "updatedAt": "2026-11-14"
+    },
+    {
       "slug": "southam-physio",
       "status": "PREVIEW_READY",
       "sheetStatus": "Preview ready",
@@ -224,6 +287,21 @@
       "demo": false,
       "message": "",
       "updatedAt": "2026-10-21T15:02:19.828Z"
+    },
+    {
+      "slug": "tap-clinics",
+      "status": "PREVIEW_READY",
+      "sheetStatus": "Preview ready",
+      "previewPath": "/preview/tap-clinics/index.html",
+      "template": {
+        "id": "tap-clinics-custom",
+        "version": "1.0.0"
+      },
+      "instructionsVersion": "manual-adaptation",
+      "contentHash": "cb0cb5b9bde48a9f01fb5dd75bee00fc74d2cb6ae9f4d3a534e91a1013d25fe6",
+      "demo": true,
+      "message": "Separate from Healing Muscles Northampton. Do not regenerate.",
+      "updatedAt": "2026-11-17T14:12:18.030Z"
     },
     {
       "slug": "tidy-feet",

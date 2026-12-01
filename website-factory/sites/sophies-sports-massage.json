@@ -1,0 +1,47 @@
+{
+  "slug": "sophies-sports-massage",
+  "sector": "massage",
+  "status": "concept",
+  "demo": true,
+  "approvedInstructionsVersion": "manual-adaptation",
+  "template": {
+    "id": "tap-clinics-manual",
+    "version": "1.0.0"
+  },
+  "brand": {
+    "accent": "#314a3d",
+    "highlight": "#c08a3a",
+    "logo": "/factory-assets/clients/sophies-sports-massage/logo.png"
+  },
+  "sources": [
+    {
+      "id": "layout-source",
+      "url": "local:public/preview/tap-clinics/",
+      "checkedAt": "2026-11-26"
+    },
+    {
+      "id": "design-inspiration",
+      "url": "https://reformchirokenilworth.com/",
+      "checkedAt": "2026-11-13"
+    }
+  ],
+  "business": {
+    "name": {
+      "value": "Sophie's Sports Massage & Rehabilitation",
+      "sourceId": "design-inspiration"
+    },
+    "location": {
+      "value": "14 Abbey End, Kenilworth, CV8 1QJ",
+      "sourceId": "design-inspiration"
+    },
+    "hours": {
+      "value": "Mon–Thu 09:00–18:00, Fri 09:00–17:00, Sat 09:00–13:00, Sun closed",
+      "sourceId": "design-inspiration"
+    },
+    "phone": {
+      "value": "01926 854 210",
+      "sourceId": "design-inspiration"
+    }
+  },
+  "notes": "Manual TAP Clinics multi-page layout adaptation (build-sophies-tap.mjs). Do not regenerate this slug through care-modern. Theme deep #314a3d (muted forest) with gold highlight #c08a3a on Book CTAs, ‘by Sophie’, rating stars and palm tint. Header logo masked to theme green. Hero uses TAP tiled collage + palm fronds. Visits section second. Reviews + enquiry book sections retained. BOOK CTAs use TAP demo LeadConnector URL. Filler Kenilworth address/phone/hours/prices/reviews for showcase — replace when verified. Demo: true."
+}

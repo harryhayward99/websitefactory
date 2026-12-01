@@ -1,0 +1,15 @@
+{
+  "slug": "tap-clinics",
+  "status": "PREVIEW_READY",
+  "sheetStatus": "Preview ready",
+  "previewPath": "/preview/tap-clinics/index.html",
+  "template": {
+    "id": "tap-clinics-custom",
+    "version": "1.0.0"
+  },
+  "instructionsVersion": "manual-adaptation",
+  "contentHash": "cb0cb5b9bde48a9f01fb5dd75bee00fc74d2cb6ae9f4d3a534e91a1013d25fe6",
+  "demo": true,
+  "message": "Separate from Healing Muscles Northampton. Do not regenerate.",
+  "updatedAt": "2026-11-17T14:12:18.030Z"
+}

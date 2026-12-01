@@ -1,5 +1,7 @@
 # Parley factory handover
 
+Updated 2026-12-01. The demo host publishes one tree from main. TAP Clinics, Sophie's Sports Massage, Southam Chiropractic, Healing Muscles Northampton, Just Luv It and Lexify Tuition were only on the local studio branch, so the 30 November switch to main dropped them. Those six previews are back on main. Darby House studio files were not changed. Local-only folders still not on main: darby-house-interiors, muncila-chiropractic, wellness-vitality-chiro.
+
 Updated 2026-12-01. Darby House studio: Enquire now under Rest of the house; Get in touch under the homepage bedroom mosaic; brochure heading on two lines; process step numbers top-aligned with titles and live-site step photos added; projects page pins Start a project and the call button in a light bottom bar on phone.
 
 Updated 2026-12-01. Restored Darby House Interiors studio demo on demos.parleysystems.com after a main production deploy dropped branch-only preview paths. Live: https://demos.parleysystems.com/preview/darby-house-studio/index.html. Local: /preview/darby-house-studio/. Site JSON: website-factory/sites/darby-house-studio.json. Do not regenerate through care-modern.

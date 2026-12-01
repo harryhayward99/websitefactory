@@ -1,0 +1,15 @@
+{
+  "slug": "southam-chiropractic",
+  "status": "PREVIEW_READY",
+  "sheetStatus": "Preview ready",
+  "previewPath": "/preview/southam-chiropractic/index.html",
+  "template": {
+    "id": "care-modern",
+    "version": "1.0.0"
+  },
+  "instructionsVersion": "manual-adaptation",
+  "contentHash": "3c97c270355c6d7da61961181209a95a3957e90cbcdd2140b259e34d0a820b56",
+  "demo": false,
+  "message": "",
+  "updatedAt": "2026-11-14"
+}
