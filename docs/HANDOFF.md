@@ -1,3 +1,5 @@
+# Parley factory handover
+
 Updated 2026-12-01. Darby House studio: Enquire now under Rest of the house; Get in touch under the homepage bedroom mosaic; brochure heading on two lines; process step numbers top-aligned with titles and live-site step photos added; projects page pins Start a project and the call button in a light bottom bar on phone.
 
 Updated 2026-12-01. Restored Darby House Interiors studio demo on demos.parleysystems.com after a main production deploy dropped branch-only preview paths. Live: https://demos.parleysystems.com/preview/darby-house-studio/index.html. Local: /preview/darby-house-studio/. Site JSON: website-factory/sites/darby-house-studio.json. Do not regenerate through care-modern.
