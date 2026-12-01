@@ -800,6 +800,10 @@ h2,
   font-size: 0.95rem;
 }
 
+.service-enquire {
+  margin-top: 1.15rem;
+}
+
 /* Recent work mosaic */
 .mosaic {
   display: grid;
@@ -839,6 +843,10 @@ h2,
   inset: 0;
   background: linear-gradient(180deg, transparent 42%, rgba(26, 25, 23, 0.72) 100%);
   pointer-events: none;
+}
+
+.mosaic-cta {
+  margin: 1.35rem 0 0;
 }
 
 .mosaic-copy {
@@ -1299,7 +1307,17 @@ h2,
 }
 
 .brochure-request-copy .section-title {
-  max-width: 12ch;
+  max-width: none;
+}
+
+@media (max-width: 720px) {
+  .brochure-request-copy .section-title {
+    font-size: clamp(1.55rem, 7.1vw, 1.85rem);
+  }
+}
+
+.brochure-request-copy .section-title .title-line {
+  white-space: nowrap;
 }
 
 .brochure-request-copy p {
@@ -1502,8 +1520,9 @@ h2,
 
 .process-row {
   display: grid;
-  grid-template-columns: 5rem 1fr;
+  grid-template-columns: 5rem 1fr minmax(160px, 240px);
   gap: 1.25rem;
+  align-items: start;
   padding: 1.75rem 0;
   border-top: 1px solid var(--line);
 }
@@ -1513,10 +1532,27 @@ h2,
 }
 
 .process-row .num {
+  align-self: start;
   font-family: var(--font-serif);
   font-size: 2rem;
   color: var(--accent);
   line-height: 1;
+  padding-top: 0.18em;
+}
+
+.process-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.page-dock {
+  display: none;
+}
+
+.projects-cta {
+  margin-top: 2rem;
 }
 
 .process-row h2 {
@@ -2271,6 +2307,43 @@ body[data-page="testimonials"] .section {
 
   .process-row {
     grid-template-columns: 3rem 1fr;
+  }
+
+  .process-photo {
+    grid-column: 1 / -1;
+  }
+
+  .projects-cta {
+    display: none;
+  }
+
+  body[data-page="projects"] {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+
+  .page-dock {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.75rem;
+    padding: 0.65rem 1rem;
+    padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+    background: var(--white);
+    border-top: 1px solid var(--line);
+  }
+
+  .page-dock .call-fab {
+    position: static;
+    display: inline-flex;
+    flex: 0 0 auto;
+    right: auto;
+    bottom: auto;
   }
 
   .footer-tagline-art {

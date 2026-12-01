@@ -13,6 +13,10 @@
     document.body.appendChild(call);
   }
 
+  const dock = document.querySelector("[data-page-dock]");
+  const fab = document.querySelector(".call-fab");
+  if (dock && fab) dock.appendChild(fab);
+
   const syncHeaderScroll = () => {
     if (!header) return;
     header.classList.toggle("is-scrolled", window.scrollY > 24);
