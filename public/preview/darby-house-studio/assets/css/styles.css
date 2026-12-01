@@ -101,7 +101,7 @@ select {
   right: 0;
   z-index: 40;
   background: transparent;
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid var(--line);
   transition:
     background 0.35s var(--ease),
     border-color 0.35s var(--ease),
@@ -172,6 +172,7 @@ body[data-page="index"] .hero-inner {
 /* Transparent over homepage hero */
 body[data-page="index"] .site-header:not(.is-scrolled):not(.is-open) {
   color: var(--white);
+  border-bottom-color: rgba(255, 252, 248, 0.28);
 }
 
 body[data-page="index"] .site-header:not(.is-scrolled):not(.is-open) .brand-text,
