@@ -1,5 +1,7 @@
 # Parley factory handover
 
+Updated 2026-12-03. Second Southam Chiropractic demo on the TAP Clinics studio layout, published beside the existing care-modern preview. Live: https://demos.parleysystems.com/preview/southam-chiropractic-studio/index.html. The original https://demos.parleysystems.com/preview/southam-chiropractic/index.html was not changed. Site JSON: website-factory/sites/southam-chiropractic-studio.json. Generator: website-factory/build-southam-chiropractic-tap.mjs. demo: true. Do not regenerate this slug through care-modern. Hero uses chiro-landing.jpg as five regular photo blocks. Display type is Sora; wordmark is Outfit. Book buttons are #ff8100. WhatsApp is the clinic mobile 07793 503 523.
+
 Updated 2026-12-01. The demo host publishes one tree from main. TAP Clinics, Sophie's Sports Massage, Southam Chiropractic, Healing Muscles Northampton, Just Luv It and Lexify Tuition were only on the local studio branch, so the 30 November switch to main dropped them. Those six previews are back on main. Darby House studio files were not changed. Local-only folders still not on main: darby-house-interiors, muncila-chiropractic, wellness-vitality-chiro.
 
 Updated 2026-12-01. Darby House studio: Enquire now under Rest of the house; Get in touch under the homepage bedroom mosaic; brochure heading on two lines; process step numbers top-aligned with titles and live-site step photos added; projects page pins Start a project and the call button in a light bottom bar on phone.

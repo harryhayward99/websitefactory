@@ -274,6 +274,21 @@
       "updatedAt": "2026-11-14"
     },
     {
+      "slug": "southam-chiropractic-studio",
+      "status": "PREVIEW_READY",
+      "sheetStatus": "Preview ready",
+      "previewPath": "/preview/southam-chiropractic-studio/index.html",
+      "template": {
+        "id": "tap-clinics-custom",
+        "version": "1.0.0"
+      },
+      "instructionsVersion": "manual-adaptation-tap",
+      "contentHash": "73f78d514474bfeedae77b081bdc8f7c1972050ed927e60a7bf5d4c68c6c6f24",
+      "demo": true,
+      "message": "Second demo for Southam Chiropractic on TAP Clinics studio layout. Do not regenerate.",
+      "updatedAt": "2026-12-03"
+    },
+    {
       "slug": "southam-physio",
       "status": "PREVIEW_READY",
       "sheetStatus": "Preview ready",

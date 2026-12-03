@@ -1,0 +1,926 @@
+import { mkdirSync, writeFileSync, copyFileSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { createHash } from "node:crypto";
+
+const slug = "southam-chiropractic-studio";
+const root = `public/preview/${slug}`;
+const assetsSrc = "public/factory-assets/clients/southam-chiropractic";
+const phone = "01926 298 102";
+const tel = "tel:+441926298102";
+const mobile = "07793 503 523";
+const mobileTel = "tel:+447793503523";
+const whatsapp = "https://wa.me/447793503523";
+const email = "info@southam-chiropractic.co.uk";
+const book = "https://sites.leadconnectorhq.com/preview/WHkgQHLkvRmVwW4JhJPz?notrack=true";
+const checked = "3 December 2026";
+const address = "Arundel House, 50 Coventry Street, Southam, CV47 0EP";
+const place = "Southam · Warwickshire";
+const alt = "Illustrative treatment photograph. Not a photograph of Southam Chiropractic staff or premises.";
+
+const treatments = [
+  {
+    slug: "back-pain",
+    name: "Back pain",
+    line: "A common reason people see a chiropractor. Southam Chiropractic has a specialist interest in back pain.",
+    detail: "Back pain is one of the conditions this practice regularly sees. Chiropractic, as the clinic describes it, is concerned with mechanical disorders of the bones, joints and muscles, including the back.",
+    price: "Initial appointment £45 · Continued treatment £40",
+    points: "Listed by the clinic · Specialist interest in back pain · Part of a wider look at physical wellbeing",
+    image: "chiro-landing.png"
+  },
+  {
+    slug: "neck-pain",
+    name: "Neck pain",
+    line: "Neck pain is a common chiropractic concern, and this practice names it as a specialist interest.",
+    detail: "The clinic has a specialist interest in neck pain as well as back pain, and lists neck pain among the conditions it regularly sees in practice.",
+    price: "Initial appointment £45 · Continued treatment £40",
+    points: "Listed by the clinic · Specialist interest in neck pain · Discussed at the initial consultation",
+    image: "physio-landing.png"
+  },
+  {
+    slug: "headaches",
+    name: "Headaches and migraines",
+    line: "Headaches and migraines are among the conditions chiropractors are often asked about, and this clinic lists them.",
+    detail: "Headaches and migraines appear on the clinic's own list of conditions that have a significant effect on people's lives. What is suitable is discussed after the initial consultation.",
+    price: "Initial appointment £45 · Continued treatment £40",
+    points: "Listed by the clinic · Raised at the first visit · Clear plan before treatment",
+    image: "service-tile.png"
+  },
+  {
+    slug: "sciatica",
+    name: "Sciatica",
+    line: "Sciatica is a common reason to see a chiropractor, and it is on this clinic's condition list.",
+    detail: "Sciatica is listed by Southam Chiropractic among the conditions regularly seen in practice. The first visit includes a case history and an examination of the spine, joints, nerves and muscles.",
+    price: "Initial appointment £45 · Continued treatment £40",
+    points: "Listed by the clinic · Examination of spine, joints, nerves and muscles · Report of findings",
+    image: "review-shoulder.png"
+  },
+  {
+    slug: "joint-pain",
+    name: "Joint and muscle pain",
+    line: "Joint pain, muscle pain and spasm are common chiropractic concerns, and this clinic lists all three.",
+    detail: "The clinic lists joint pain, muscle pain and spasm, shoulder pain and pelvic pain. Treatment is tailored around your history, examination and goals.",
+    price: "Initial appointment £45 · Continued treatment £40",
+    points: "Joint pain · Muscle pain and spasm · Shoulder and pelvic pain also listed",
+    image: "service-tile-2.png"
+  }
+];
+
+const reviews = [
+  {
+    name: "Scott Ashenden",
+    date: "12 April 2021",
+    quote: "After seeing an ad on Facebook for Southam Chiropractic I was a little skeptical, however after suffering for a quite a while with stiff neck and other issues I was willing to give anything a go, I have had about 7 sessions now I do not regret it, I haven't felt this great in a long time the stiff neck is gone, and I feel stronger after each session Alun and Adam are passionate about what they are doing and will not only make the adjustments you need, they go the extra mile and will educate you on why they needed to do it and what to expect going forward. I cannot recommend these guys enough.",
+    image: "review-shoulder.png"
+  },
+  {
+    name: "Rhayleen Didierserre",
+    date: "2 April 2021",
+    quote: "Been to the chiropractor and they are fantastic, they will listen to you and treat you according to what you need help with, if you have back, shoulder, neck and muscle pain these guys are great, I would recommend this practice to everyone, I do feel better already.",
+    image: "review-arm.png"
+  },
+  {
+    name: "Jonathan",
+    date: "9 January 2021",
+    quote: "Found Southam Chiropractic and I was in a lot of pain, taking strong painkillers and on the verge of starting both sleeping tablets and possibly anti- depressants. After a few treatments the pain reduced significantly I stopped taking painkillers for the first time in 3 months. Alun was superb, very professional and absolutely my hero. I cannot recommend him highly enough.",
+    image: "service-tile.png"
+  },
+  {
+    name: "Lauren",
+    date: "27 October 2020",
+    quote: "Can't recommend enough. I've had terrible shoulder pain for years. Having seen an advert on Facebook in the summer I decided I had nothing to lose going for a consultation. Alun was so lovely, really talked through everything and made sure I understood exactly what was going on with my spine, posture and nervous system. I didn't feel pressured in anyway, I now go regularly and I've honestly never felt better.",
+    image: "service-tile-2.png"
+  }
+];
+
+const faqs = [
+  ["What happens at the first appointment?", "Your initial appointment takes 30–40 minutes and includes a full case history and an examination of the spine, joints, nerves and muscles, followed by a clear report of findings."],
+  ["What conditions do you see?", "Common conditions we encounter include back pain, neck pain, headaches and migraines, sciatica, joint pain, muscle pain and spasm, shoulder pain and pelvic pain."],
+  ["How do I book?", `Use the Book buttons on this page, call the clinic on ${phone} (or mobile ${mobile}), or email ${email}.`],
+  ["Where is the clinic and is there parking?", `We are at ${address}. There is free parking behind the clinic and often spaces right at the front.`],
+  ["What are the opening times?", "Monday, Tuesday and Thursday 10:00–20:00, and Friday 10:00–16:00. Wednesday, Saturday and Sunday are closed."]
+];
+
+function esc(value) {
+  return String(value).replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
+}
+
+function img(file) {
+  return `assets/images/${file}`;
+}
+
+function shell({ title, description, active, body }) {
+  return `<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="${esc(description)}">
+<title>${esc(title)}</title>
+<link rel="icon" href="${img("logo.png")}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=24">
+</head>
+<body>
+<div class="fronds" aria-hidden="true">
+  <div class="frond right a"><img src="assets/images/leaves/leaf-1.png" alt=""></div>
+  <div class="frond left b"><img src="assets/images/leaves/leaf-2.png" alt=""></div>
+  <div class="frond right c"><img src="assets/images/leaves/leaf-4.png" alt=""></div>
+  <div class="frond left d"><img src="assets/images/leaves/leaf-3.png" alt=""></div>
+  <div class="frond right e"><img src="assets/images/leaves/leaf-1.png" alt=""></div>
+  <div class="frond left f"><img src="assets/images/leaves/leaf-2.png" alt=""></div>
+</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html"><img src="${img("logo-mark.svg")}" alt=""><span class="brand-words"><span>Southam</span><span>Chiropractic</span></span></a>
+  ${nav(active)}
+  <div class="header-actions">
+    <a class="header-call" href="${tel}" aria-label="Call Southam Chiropractic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <a class="button" href="${book}" target="_blank" rel="noopener">Book an appointment</a>
+  </div>
+</header>
+<div class="topbar"><p class="topbar-places">${esc(place)}</p><p class="topbar-reviews"><a href="${book}" target="_blank" rel="noopener">Neck <span>·</span> Back &amp; Joints <span>·</span> Aches</a></p><p class="topbar-mobile">Neck <span>·</span> Back &amp; Joints <span>·</span> Aches</p></div>
+<main id="main">
+${body}
+</main>
+${footer()}
+<div class="mobile-book"><a class="button" href="${book}" target="_blank" rel="noopener">Book</a><a class="button ghost" href="${whatsapp}" target="_blank" rel="noopener">WhatsApp</a></div>
+<a class="whatsapp-fab" href="${whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp Southam Chiropractic"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<script src="assets/js/site.js?v=2"></script>
+</body>
+</html>`;
+}
+
+function nav(active) {
+  const item = (href, label, key) => `<a href="${href}"${active === key ? ' aria-current="page"' : ""}>${label}</a>`;
+  return `<nav class="nav" id="site-nav" aria-label="Primary">
+    <details${active === "treatments" ? ' class="is-current"' : ""}><summary>Treatments</summary><div class="menu">
+      <a href="treatments.html">All treatments</a>
+      ${treatments.map((t) => `<a href="${t.slug}.html">${esc(t.name)}</a>`).join("")}
+    </div></details>
+    ${item("about.html", "About", "about")}
+    ${item("reviews.html", "Reviews", "reviews")}
+    ${item("prices.html", "Prices", "prices")}
+    ${item("faq.html", "FAQ", "faq")}
+    ${item("contact.html", "Contact", "contact")}
+  </nav>`;
+}
+
+function footer() {
+  return `<footer class="site-footer">
+  <div class="footer-leaf" aria-hidden="true"><img src="assets/images/leaves/leaf-white.png" alt=""></div>
+  <div class="wrap footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="footer-lockup" href="index.html"><img src="${img("logo-mark.svg")}" alt=""><span class="brand-words"><span>Southam</span><span>Chiropractic</span></span></a>
+        <p class="footer-tag">Chiropractic care at Arundel House on Coventry Street, Southam. Specialist interest in back and neck pain.</p>
+        <div class="footer-brand-actions">
+          <a class="button footer-cta" href="${book}" target="_blank" rel="noopener">Book an appointment</a>
+          <a class="footer-phone" href="${tel}">${phone}</a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h2>Clinic</h2>
+          <ul class="footer-clinics">
+            <li><a href="contact.html"><strong>Southam</strong><span>${esc(address)}</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="${tel}">${phone}</a></li>
+            <li><a href="${mobileTel}">${mobile}</a></li>
+            <li><a href="mailto:${email}">${email}</a></li>
+            <li class="footer-muted">Mon, Tue, Thu 10:00–20:00</li>
+            <li class="footer-muted">Fri 10:00–16:00 · Wed, Sat, Sun closed</li>
+          </ul>
+        </div>
+        <div>
+          <h2>More</h2>
+          <ul class="footer-more">
+            <li><a href="treatments.html">Treatments</a></li>
+            <li><a href="prices.html">Prices</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="faq.html">FAQs</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="${book}" target="_blank" rel="noopener">Book online</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-base"><p>© 2026 Southam Chiropractic</p><p>Demo concept (TAP studio layout) · content checked ${checked}.</p></div>
+  </div>
+</footer>`;
+}
+
+function visitsSection() {
+  const cards = [
+    {
+      id: "consult",
+      label: "Initial Appointment",
+      price: "£45",
+      points: ["Case history", "Examination of spine, joints, nerves and muscles", "30–40 minutes"],
+      image: "review-arm.png",
+      on: true
+    },
+    {
+      id: "continued",
+      label: "Continued Treatment",
+      price: "£40",
+      points: ["Visits after the first consultation", "Follows the report of findings", "A plan discussed for your own needs"],
+      image: "physio-landing.png",
+      on: false
+    },
+    {
+      id: "massage",
+      label: "Massage",
+      price: "£40",
+      points: ["Massage appointment", "Ask what is included when you book", "Book a time that suits you"],
+      image: "service-tile.png",
+      on: false
+    }
+  ];
+  return `<section class="band sand" aria-label="Visit prices">
+    <div class="wrap visits">
+      <div class="visits-intro">
+        <p class="kicker">Visits</p>
+        <h2>Care that starts clearly</h2>
+      </div>
+      <div class="visit-board" data-stat="consult">
+        <div class="visit-rails" role="tablist" aria-label="Visit prices">
+          ${cards.map((card) => `<button class="visit-rail" type="button" role="tab" data-stat="${card.id}" aria-pressed="${card.on ? "true" : "false"}"><span class="rail-label">${esc(card.label)}</span><span class="rail-price">${esc(card.price)}</span></button>`).join("")}
+        </div>
+        <div class="visit-stage">
+          ${cards.map((card) => `<div class="visit-show${card.on ? " is-on" : ""}" data-stat="${card.id}">
+            <div class="visit-copy">
+              <h3>${esc(card.label)}</h3>
+              <ul>${card.points.map((point) => `<li>${esc(point)}</li>`).join("")}</ul>
+              <a class="button" href="${book}" target="_blank" rel="noopener">Book</a>
+            </div>
+            <figure class="visit-visual"><img src="${img(card.image)}" alt="${alt}"></figure>
+          </div>`).join("")}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function reviewsSection(id = "reviews") {
+  return `<section class="band paper" id="${id}">
+    <div class="wrap">
+      <p class="kicker">Testimonials</p>
+      <h2>Patient reviews</h2>
+      <a class="button review-leave-link" href="${book}" target="_blank" rel="noopener" style="margin-top:18px">Book appointment</a>
+      <div class="review-board" data-active="0">
+        <div class="review-list" role="tablist" aria-label="Google reviews">
+          ${reviews.map((review, index) => `<button class="review-pick" type="button" role="tab" aria-selected="${index === 0 ? "true" : "false"}"><strong>${esc(review.name)}</strong><span class="stars" aria-label="5 stars">★★★★★</span></button>`).join("")}
+        </div>
+        <div class="review-photos">
+          ${reviews.map((review, index) => `<figure class="review-photo${index === 0 ? " is-on" : ""}"${index ? ' aria-hidden="true"' : ""}><img src="${img(review.image)}" alt="${alt}"></figure>`).join("")}
+        </div>
+        <div class="review-quotes">
+          ${reviews.map((review, index) => `<article class="review-quote${index === 0 ? " is-on" : ""}"${index ? ' aria-hidden="true"' : ""}><p class="flag">Google review · ${esc(review.date)}</p><h3>${esc(review.name)}</h3><p class="review-stars" aria-label="5 stars">★★★★★</p><p>${esc(review.quote)}</p></article>`).join("")}
+        </div>
+        <div class="review-nav">
+          <button class="review-prev" type="button" aria-label="Previous review"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.2 5.2 8 10 12.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="review-next" type="button" aria-label="Next review"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3.2 10.8 8 6 12.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function enquirySection({ compact = false } = {}) {
+  const title = compact ? "Send an enquiry" : "Book your appointment";
+  const note = compact
+    ? `Prefer a message? Leave your details and the clinic will get back to you.`
+    : `Book online, call <a href="${tel}">${phone}</a>, or send a short enquiry and we will confirm a time that suits you.`;
+  const stage = compact
+    ? `<div class="enquiry-stage">
+        <figure class="enquiry-portrait"><img src="${img("book-portrait.png")}" alt="${alt}"></figure>
+      </div>`
+    : `<div class="enquiry-stage">
+        <figure class="enquiry-portrait"><img src="${img("book-portrait.png")}" alt="${alt}"></figure>
+        <aside class="enquiry-hours">
+          <h3>Opening times</h3>
+          <p class="hours-note">Arundel House, Southam. Evening appointments until 20:00 on Monday, Tuesday and Thursday.</p>
+          <ul class="hours-list">
+            <li><span>Monday</span><strong>10:00 – 20:00</strong></li>
+            <li><span>Tuesday</span><strong>10:00 – 20:00</strong></li>
+            <li><span>Wednesday</span><strong>Closed</strong></li>
+            <li><span>Thursday</span><strong>10:00 – 20:00</strong></li>
+            <li><span>Friday</span><strong>10:00 – 16:00</strong></li>
+            <li><span>Saturday</span><strong>Closed</strong></li>
+            <li><span>Sunday</span><strong>Closed</strong></li>
+          </ul>
+          <a class="button" href="${book}" target="_blank" rel="noopener">Book appointment</a>
+        </aside>
+      </div>`;
+  return `<section class="band${compact ? " contact-book" : ""}" id="book">
+    <div class="wrap enquiry${compact ? " is-compact" : ""}">
+      <form class="enquiry-form" data-contact-form action="#book" method="post">
+        <p class="kicker">Book</p>
+        <h2>${title}</h2>
+        <p class="enquiry-note">${note}</p>
+        ${compact ? "" : `<div class="enquiry-paths" aria-label="Ways to get in touch">
+          <div class="enquiry-path is-primary">
+            <strong>Book online</strong>
+            <p>Choose a time that works for you and we will confirm your appointment.</p>
+            <a class="button" href="${book}" target="_blank" rel="noopener">Book appointment</a>
+          </div>
+          <div class="enquiry-path">
+            <strong>Prefer to call?</strong>
+            <p>Speak to the clinic on the Southam landline.</p>
+            <a class="button ghost" href="${tel}">${phone}</a>
+          </div>
+        </div>`}
+        <div class="enquiry-fields">
+          <label>First name<input name="first" autocomplete="given-name" placeholder="Enter first name"></label>
+          <label>Last name<input name="last" autocomplete="family-name" placeholder="Enter last name"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="Enter a phone number"></label>
+          <label class="span">Message<textarea name="message" placeholder="Type message here..."></textarea></label>
+        </div>
+        <div class="enquiry-actions"><button class="enquiry-submit" type="submit">Send enquiry</button></div>
+        <p class="form-note">This preview form does not submit.</p>
+      </form>
+      ${stage}
+    </div>
+  </section>`;
+}
+
+function home() {
+  return shell({
+    title: "Southam Chiropractic | Chiropractic Care in Southam, Warwickshire",
+    description: "Southam Chiropractic at Arundel House, Coventry Street — back pain, neck pain, headaches, sciatica and joint care. Demo concept by Parley Systems.",
+    active: "home",
+    body: `
+  <section class="wrap hero">
+    <div class="frond wind" aria-hidden="true"><img src="assets/images/leaves/leaf-3.png" alt=""></div>
+    <div class="hero-copy">
+      <p class="kicker hero-place">Southam Chiropractic <span aria-hidden="true">·</span> WARWICKSHIRE</p>
+      <h1><span>Back pain?</span><span>Sore neck?</span><span class="accent">Let&rsquo;s fix it.</span></h1>
+      <div class="hero-rule"></div>
+      <p class="lede">Chiropractic care at Arundel House on Coventry Street, with a specialist interest in back and neck pain.</p>
+      <div class="hero-actions"><a class="button" href="${book}" target="_blank" rel="noopener">Book an appointment</a><a class="button ghost" href="${tel}">${phone}</a></div>
+    </div>
+    <figure class="hero-media" aria-label="Treatment room at Southam Chiropractic, shown as aligned photo blocks.">
+      <div class="hero-collage" aria-hidden="true"><span class="hero-tile" style="--x:0;--y:0;--w:542;--h:380"></span><span class="hero-tile" style="--x:554;--y:0;--w:265;--h:186"></span><span class="hero-tile" style="--x:554;--y:200;--w:265;--h:180"></span><span class="hero-tile" style="--x:0;--y:394;--w:265;--h:220"></span><span class="hero-tile" style="--x:277;--y:394;--w:542;--h:220"></span></div>
+      <p class="rating-note"><span class="stars rating-stars" aria-hidden="true">★★★★★</span> 4.5 on Google (20 reviews)</p>
+    </figure>
+  </section>
+  ${visitsSection()}
+  <section class="band paper">
+    <div class="wrap method">
+      <div>
+        <p class="kicker">How care works</p>
+        <h2>Listen.<br class="method-break">Examine.<br class="method-break">Adjust.</h2>
+        <p class="lede" style="margin-top:14px">Clear explanations from the first visit, so you understand what is going on and what comes next.</p>
+        <p class="method-book"><a class="button" href="${book}" target="_blank" rel="noopener">Book now</a></p>
+      </div>
+      <div class="steps">
+        <article class="step"><b>01</b><div><h3>Assess</h3><p>Your first visit takes 30–40 minutes and covers a full case history plus an examination of your spine, joints, nerves and muscles.</p></div></article>
+        <article class="step"><b>02</b><div><h3>Explain</h3><p>A clear report of findings talks you through what we found and what treatment is suitable, with no pressure.</p></div></article>
+        <article class="step"><b>03</b><div><h3>Treat</h3><p>Targeted chiropractic adjustments and guidance tailored to your posture, movement and long-term comfort.</p></div></article>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head"><div><p class="kicker">Treatments</p><h2>What we can help with.</h2></div><a class="button ghost section-head-action" href="treatments.html">All treatments</a></div>
+      <div class="treat-layout">
+        <div class="treat-nav" role="group" aria-label="Treatment groups">
+          ${treatments.map((t, i) => `<div class="treat-item">
+            <button type="button" data-treat="${t.slug}" aria-pressed="${i === 0 ? "true" : "false"}" aria-expanded="${i === 0 ? "true" : "false"}">${esc(t.name)}</button>
+            <div class="treat-panel" data-panel="${t.slug}"${i ? " hidden" : ""}><img src="${img(t.image)}" alt="${alt}"><p>${esc(t.line)}</p><a class="button" href="${t.slug}.html">Read more</a></div>
+          </div>`).join("")}
+        </div>
+        <div class="treat-stage">
+          ${treatments.map((t, i) => `<img${i === 0 ? ' class="is-on"' : ""} data-treat="${t.slug}" src="${img(t.image)}" alt="${alt}">`).join("")}
+          ${treatments.map((t, i) => `<div class="treat-caption" data-panel="${t.slug}"${i ? " hidden" : ""}><span><strong>${esc(t.name)}</strong><br><em>${esc(t.line)}</em></span><a class="button" href="${t.slug}.html">Read more</a></div>`).join("")}
+        </div>
+      </div>
+      <p class="treat-all"><a class="button ghost" href="treatments.html">All treatments</a></p>
+    </div>
+  </section>
+  <section class="band sand">
+    <div class="wrap why">
+      <figure class="why-photo"><img src="${img("chiro-landing.jpg")}" alt="Southam Chiropractic treatment room at Arundel House, Coventry Street." style="object-position:center 40%"></figure>
+      <div>
+        <p class="kicker">Why Southam Chiropractic</p>
+        <h2>Thorough care, clearly explained.</h2>
+        <p class="why-lead">Based at Arundel House on Coventry Street, Southam Chiropractic focuses on mechanical disorders of the bones, joints and muscles — taking time to educate you on why adjustments are made and what to expect going forward.</p>
+        <p class="pull">“They go the extra mile and will educate you on why they needed to do it and what to expect going forward.”</p>
+        <p class="review-meta why-meta">Scott Ashenden · Google review</p>
+        <p class="why-cta"><a class="button" href="about.html">Meet the team</a></p>
+      </div>
+    </div>
+  </section>
+  ${reviewsSection()}
+  ${enquirySection()}
+  <section class="band paper" id="faqs">
+    <div class="wrap faq-split">
+      <h2>Questions, answered.</h2>
+      <div class="faq">
+        ${faqs.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
+      </div>
+    </div>
+  </section>`
+  });
+}
+
+function treatmentPage(t) {
+  return shell({
+    title: `${t.name} | Southam Chiropractic`,
+    description: t.line,
+    active: "treatments",
+    body: `
+  <section class="wrap page-hero">
+    <p class="kicker">Treatment</p>
+    <h1>${esc(t.name)}</h1>
+  </section>
+  <section class="band">
+    <div class="wrap split-page">
+      <div class="prose">
+        <p>${esc(t.detail)}</p>
+        <p><strong>${esc(t.points)}</strong></p>
+        <p><strong>Fee.</strong> ${esc(t.price)}</p>
+        <p><a class="button" href="${book}" target="_blank" rel="noopener">Book ${esc(t.name.toLowerCase())}</a></p>
+      </div>
+      <figure class="frame"><img src="${img(t.image)}" alt="${alt}"></figure>
+    </div>
+  </section>
+  <section class="band deep"><div class="wrap book-band">
+    <figure class="book-photo"><img src="${img("book-portrait.png")}" alt="${alt}"></figure>
+    <div class="book-copy">
+      <p class="kicker book-kicker">Book</p>
+      <h2>Ready when you are.</h2>
+      <p class="book-lede">Book online or call ${phone}. Evening appointments available Monday, Tuesday and Thursday until 20:00.</p>
+      <div class="book-actions">
+        <a class="button" href="${book}" target="_blank" rel="noopener">Book an appointment</a>
+        <a class="button ghost" href="${tel}">Call ${phone}</a>
+      </div>
+      <ul class="book-hours">
+        <li><strong>Mon, Tue, Thu</strong> · 10:00–20:00</li>
+        <li><strong>Fri</strong> · 10:00–16:00 · <strong>Wed, Sat, Sun</strong> · Closed</li>
+      </ul>
+    </div>
+  </div></section>`
+  });
+}
+
+function treatmentsIndex() {
+  return shell({
+    title: "Treatments | Southam Chiropractic",
+    description: "Back pain, neck pain, headaches and migraines, sciatica and joint and muscle pain at Southam Chiropractic.",
+    active: "treatments",
+    body: `
+  <section class="wrap page-hero">
+    <p class="kicker">Treatments</p>
+    <h1>What we can help with.</h1>
+    <p class="lede" style="margin-top:16px">Common conditions we encounter include joint pain, headaches and migraines, muscle pain and spasm, sciatica, back pain, neck pain, shoulder pain and pelvic pain.</p>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="link-list">
+        ${treatments.map((t) => `<a href="${t.slug}.html"><span>${esc(t.name)}<small>${esc(t.price)}</small></span><span>Read more</span></a>`).join("")}
+      </div>
+    </div>
+  </section>`
+  });
+}
+
+function aboutPage() {
+  const personNote = "Patients name Alun and Adam in their Google reviews. The clinic website does not publish surnames or registration numbers, so none are shown here.";
+  return shell({
+    title: "About | Southam Chiropractic",
+    description: "About Southam Chiropractic at Arundel House, 50 Coventry Street, Southam.",
+    active: "about",
+    body: `
+  <section class="wrap page-hero">
+    <p class="kicker">About</p>
+    <h1>Southam Chiropractic</h1>
+  </section>
+  <section class="band">
+    <div class="wrap split-page">
+      <div class="prose">
+        <p>Southam Chiropractic is based at Arundel House on Coventry Street in Southam, with free parking behind the clinic and often right at the front.</p>
+        <p>Chiropractic is concerned with mechanical disorders of the bones, joints and muscles, with a specialist interest in back pain and neck pain. From your first consultation through continued care, everything is explained clearly.</p>
+        <p><a class="button" href="${book}" target="_blank" rel="noopener">Book an appointment</a></p>
+      </div>
+      <figure class="frame"><img src="${img("chiro-landing.jpg")}" alt="Southam Chiropractic treatment room at Arundel House, Coventry Street."></figure>
+    </div>
+  </section>
+  <section class="band sand">
+    <div class="wrap">
+      <p class="kicker">Our specialists</p>
+      <h2>Meet the team</h2>
+      <div class="team-full" style="margin-top:28px;display:grid;gap:28px">
+        <article>
+          <img src="${img("portrait-a.png")}" alt="${alt}">
+          <div>
+            <h2>Alun</h2>
+            <p class="leave">Chiropractor</p>
+            <p style="margin-top:14px">${personNote}</p>
+          </div>
+        </article>
+        <article>
+          <img src="${img("portrait-b.png")}" alt="${alt}">
+          <div>
+            <h2>Adam</h2>
+            <p class="leave">Chiropractor</p>
+            <p style="margin-top:14px">${personNote}</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>`
+  });
+}
+
+function reviewsPage() {
+  return shell({
+    title: "Reviews | Southam Chiropractic",
+    description: "Five-star Google reviews from patients of Southam Chiropractic.",
+    active: "reviews",
+    body: `
+  <section class="wrap page-hero">
+    <p class="kicker">Reviews</p>
+    <h1>What patients say.</h1>
+    <p class="lede" style="margin-top:16px">Published five-star Google reviews from patients visiting Southam Chiropractic.</p>
+  </section>
+  ${reviewsSection("page-reviews")}`
+  });
+}
+
+function pricesPage() {
+  return shell({
+    title: "Prices | Southam Chiropractic",
+    description: "Visit prices for Southam Chiropractic.",
+    active: "prices",
+    body: `
+  <section class="wrap page-hero">
+    <p class="kicker">Prices</p>
+    <h1>Visit prices.</h1>
+    <p class="lede" style="margin-top:16px">An initial appointment, continued treatment and massage. The clinic website says treatments start from £30; the itemised figures below were supplied for this preview.</p>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <table class="price-table">
+        <thead><tr><th>Visit</th><th>Detail</th><th>Fee</th></tr></thead>
+        <tbody>
+          <tr><td>Initial Appointment</td><td>Case history and examination of spine, joints, nerves and muscles · 30–40 minutes</td><td>£45</td></tr>
+          <tr><td>Continued Treatment</td><td>Follow-up chiropractic visit following the report of findings</td><td>£40</td></tr>
+          <tr><td>Massage</td><td>Massage appointment · ask what is included when you book</td><td>£40</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:24px"><a class="button" href="${book}" target="_blank" rel="noopener">Book an appointment</a></p>
+    </div>
+  </section>`
+  });
+}
+
+function faqPage() {
+  return shell({
+    title: "FAQ | Southam Chiropractic",
+    description: "Practical notes about booking with Southam Chiropractic and what to expect.",
+    active: "faq",
+    body: `
+  <section class="wrap page-hero">
+    <p class="kicker">FAQ</p>
+    <h1>Questions, answered.</h1>
+  </section>
+  <section class="band">
+    <div class="wrap faq-split">
+      <p class="lede">A few practical notes about booking with Southam Chiropractic and what to expect at Arundel House.</p>
+      <div class="faq">
+        ${faqs.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
+      </div>
+    </div>
+  </section>`
+  });
+}
+
+function contactPage() {
+  return shell({
+    title: "Contact | Southam Chiropractic",
+    description: `Contact Southam Chiropractic at ${address}. Phone ${phone}.`,
+    active: "contact",
+    body: `
+  <header class="wrap page-hero contact-hero">
+    <p class="kicker">Contact</p>
+    <h1>Talk to the clinic.</h1>
+    <p class="lede">Book online for the fastest route, or send a note and we will confirm a time that suits you.</p>
+  </header>
+  <div class="wrap contact-layout">
+    <form class="contact-form" data-contact-form action="#book" method="post" id="book">
+      <label>First name<input name="first" autocomplete="given-name" required></label>
+      <label>Last name<input name="last" autocomplete="family-name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="span">Message<textarea name="message" required placeholder="How can Southam Chiropractic help?"></textarea></label>
+      <button class="button" type="submit">Send enquiry</button>
+      <p class="form-note">This preview form does not submit. Or call <a href="${tel}">${phone}</a>.</p>
+    </form>
+    <aside class="contact-side">
+      <div class="contact-card">
+        <p class="contact-phone"><a href="${tel}">${phone}</a></p>
+        <p class="contact-address">${esc(address)}<br>Free parking behind the clinic and often at the front.</p>
+        <a class="button" href="${book}" target="_blank" rel="noopener">Book an appointment</a>
+      </div>
+      <div class="contact-hours">
+        <h2>Opening hours</h2>
+        <ul class="hours-list">
+          <li><span>Monday</span><strong>10:00 – 20:00</strong></li>
+          <li><span>Tuesday</span><strong>10:00 – 20:00</strong></li>
+          <li><span>Wednesday</span><strong>Closed</strong></li>
+          <li><span>Thursday</span><strong>10:00 – 20:00</strong></li>
+          <li><span>Friday</span><strong>10:00 – 16:00</strong></li>
+          <li><span>Saturday &amp; Sunday</span><strong>Closed</strong></li>
+        </ul>
+      </div>
+      <figure class="contact-photo">
+        <img src="${img("about-exterior.png")}" alt="${alt}">
+      </figure>
+    </aside>
+  </div>`
+  });
+}
+
+// Copy assets
+mkdirSync(join(root, "assets/css"), { recursive: true });
+mkdirSync(join(root, "assets/js"), { recursive: true });
+mkdirSync(join(root, "assets/images/leaves"), { recursive: true });
+
+for (const file of readdirSync(assetsSrc)) {
+  copyFileSync(join(assetsSrc, file), join(root, "assets/images", file));
+}
+
+const tapAssets = "public/preview/tap-clinics/assets/images";
+copyFileSync(join(tapAssets, "hero.png"), join(root, "assets/images", "hero.png"));
+for (const file of readdirSync(join(tapAssets, "leaves"))) {
+  copyFileSync(join(tapAssets, "leaves", file), join(root, "assets/images/leaves", file));
+}
+
+// Adapt CSS from sophies-sports-massage TAP studio theme to Southam Chiropractic teal (#1c8494)
+let css = readFileSync("public/preview/sophies-sports-massage/assets/css/site.css", "utf8");
+css = css.replace(/:root\s*\{[\s\S]*?\}/, `:root {
+  --sage: #1c8494;
+  --sage-deep: #135d68;
+  --ink: #102a2e;
+  --body: #2c4347;
+  --muted: #566e73;
+  --cream: #f4f7f7;
+  --paper: #f9fbfb;
+  --sand: #e3f1f3;
+  --accent: #1c8494;
+  --on: #ffffff;
+  --line: rgba(19, 93, 104, 0.14);
+  --shadow: 0 18px 50px rgba(19, 93, 104, 0.08);
+  --header: 76px;
+  color-scheme: light;
+}`);
+css = css.replace(
+  /\/\* Soft gold tint from accent #c08a3a \*\/\s*filter:[^;]+;\s*opacity:\s*0\.3;/,
+  `/* Soft teal tint from brand #1c8494 */\n  filter: grayscale(1) sepia(1) hue-rotate(148deg) saturate(2.1) brightness(0.92);\n  opacity: 0.24;`
+);
+// Keep header logo natural (remove any dark-green mask if present) and put footer logo on clean white plate
+css = css
+  .replace(".button:hover { background: #2f0417; transform: translateY(-1px); }", ".button:hover { background: #0e4650; transform: translateY(-1px); }")
+  .replace("background: #a87530; color: #fff;", "background: #0e4650; color: #fff;");
+css += `
+.site-header {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(19, 93, 104, 0.1);
+}
+h1, h2, .display {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+h3 {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.hero h1 {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: clamp(36px, 4.2vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  gap: 0.1em;
+  margin-top: 6px;
+}
+.hero .kicker.hero-place { margin-bottom: 4px; }
+.hero-rule { margin: 14px 0 18px; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: auto;
+  max-width: calc(100vw - 132px);
+  height: 72px;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand img,
+.footer-lockup img {
+  width: auto;
+  height: 44px;
+  max-width: none;
+  opacity: 1;
+  filter: none !important;
+  object-fit: contain;
+  object-position: left center;
+  flex: none;
+}
+.brand-words {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  font-family: Outfit, "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+.brand-words span { display: block; }
+.brand-words span:first-child {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.brand-words span:last-child {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+.hero .kicker.hero-place span { margin: 0 0.35em; letter-spacing: 0; }
+.nav a, .nav summary { letter-spacing: 0.01em; }
+.button { letter-spacing: 0.01em; }
+.footer-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: #f7f4ee;
+  text-decoration: none;
+}
+.footer-lockup:hover { text-decoration: none; }
+.footer-lockup img { height: 40px; }
+.footer-lockup .brand-words { color: #f7f4ee; }
+.footer-lockup .brand-words span:first-child { font-size: 23px; color: #f7f4ee; }
+.footer-lockup .brand-words span:last-child { font-size: 12px; color: rgba(247, 244, 238, 0.78); }
+a.button[href*="leadconnectorhq.com"],
+.header-actions > a.button,
+.mobile-book > a.button:not(.ghost),
+.site-footer a.button.footer-cta,
+.site-footer a.button.footer-cta[href*="leadconnectorhq.com"] {
+  background: #ff8100;
+  color: #fff;
+}
+a.button[href*="leadconnectorhq.com"]:hover,
+.header-actions > a.button:hover,
+.mobile-book > a.button:not(.ghost):hover,
+.site-footer a.button.footer-cta:hover,
+.site-footer a.button.footer-cta[href*="leadconnectorhq.com"]:hover {
+  background: #e67400;
+  color: #fff;
+}
+.whatsapp-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(18, 140, 70, 0.35);
+  transition: background .2s ease, transform .2s ease;
+}
+.whatsapp-fab:hover { background: #1ebe5d; transform: translateY(-1px); }
+.whatsapp-fab svg { display: block; width: 32px; height: 32px; }
+.header-call {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--sage-deep);
+  color: #fff;
+  text-decoration: none;
+  flex: none;
+}
+.header-call svg { display: block; width: 19px; height: 19px; }
+.header-call:hover { background: #0e4650; }
+@media (max-width: 980px) {
+  .whatsapp-fab { display: none; }
+  .header-call { display: inline-flex; }
+  .hero { text-align: center; justify-items: center; }
+  .hero-copy { padding-left: 0; }
+  .hero h1 { align-items: center; }
+  .hero-rule { margin-left: auto; margin-right: auto; }
+  .hero .lede { margin-left: auto; margin-right: auto; }
+  .hero-actions { justify-content: center; }
+}
+.hero-tile {
+  border-radius: 8px;
+  background-image: url("../images/chiro-landing.jpg") !important;
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.frond img { opacity: 0.16; }
+`;
+writeFileSync(join(root, "assets/css/site.css"), css);
+
+// Adapt JS
+let js = readFileSync("public/preview/sophies-sports-massage/assets/js/site.js", "utf8");
+js = js.replace("call Sophie.", "call Southam Chiropractic.");
+js += `
+(() => {
+  const targets = document.querySelectorAll(
+    "main > section:not(.hero), main > header.page-hero, .site-footer .footer-inner"
+  );
+  if (!targets.length) return;
+  if (!("IntersectionObserver" in window)) return;
+  targets.forEach((el) => el.classList.add("reveal"));
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        io.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+  );
+  targets.forEach((el) => io.observe(el));
+})();
+`;
+writeFileSync(join(root, "assets/js/site.js"), js);
+
+// Write HTML pages
+const pages = {
+  "index.html": home(),
+  "treatments.html": treatmentsIndex(),
+  "about.html": aboutPage(),
+  "reviews.html": reviewsPage(),
+  "prices.html": pricesPage(),
+  "faq.html": faqPage(),
+  "contact.html": contactPage()
+};
+for (const t of treatments) pages[`${t.slug}.html`] = treatmentPage(t);
+
+for (const [name, html] of Object.entries(pages)) {
+  writeFileSync(join(root, name), html);
+}
+
+const indexHtml = readFileSync(join(root, "index.html"));
+const contentHash = createHash("sha256").update(indexHtml).digest("hex");
+writeFileSync(join(root, "status.json"), `${JSON.stringify({
+  slug,
+  status: "PREVIEW_READY",
+  sheetStatus: "Preview ready",
+  previewPath: `/preview/${slug}/index.html`,
+  template: {
+    id: "tap-clinics-custom",
+    version: "1.0.0"
+  },
+  instructionsVersion: "manual-adaptation-tap",
+  contentHash,
+  demo: true,
+  message: "Second demo for Southam Chiropractic on TAP Clinics studio layout. Do not regenerate.",
+  updatedAt: "2026-12-03"
+}, null, 2)}\n`);
+
+console.log(`Wrote ${Object.keys(pages).length} pages to ${root}`);
