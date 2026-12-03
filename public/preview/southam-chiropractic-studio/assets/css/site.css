@@ -1095,28 +1095,62 @@ a.review-leave-link:hover,
   background: rgba(255, 255, 255, 0.94);
   border-bottom: 1px solid rgba(19, 93, 104, 0.1);
 }
-h1, h2, .display {
+h1, .display {
   font-family: "Sora", sans-serif;
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.03em;
 }
-h3 {
-  font-family: "Sora", sans-serif;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+.kicker,
+.topbar-mobile {
+  font-family: Outfit, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
-.hero h1 {
+main h2,
+main h3,
+main .visit-copy h3,
+main .step h3,
+main .enquiry-hours h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  line-height: 1.15;
+}
+main h2 { font-size: clamp(30px, 3.4vw, 42px); }
+.team-full h2,
+.review-quote h3 {
   font-family: "Sora", sans-serif;
   font-weight: 700;
-  font-size: clamp(36px, 4.2vw, 54px);
-  line-height: 1.08;
   letter-spacing: -0.03em;
-  gap: 0.1em;
-  margin-top: 6px;
+  text-transform: none;
+  color: var(--ink);
+  line-height: 1.2;
 }
-.hero .kicker.hero-place { margin-bottom: 4px; }
+.team-full h2 { font-size: clamp(28px, 2.6vw, 36px); }
+.review-quote h3 { font-size: clamp(22px, 2vw, 28px); }
+.hero h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(42px, 5vw, 64px);
+  line-height: 1.0;
+  letter-spacing: 0;
+  gap: 2px;
+  margin-top: 5px;
+}
+.hero h1 span { white-space: nowrap; }
+.hero-copy .rating-note {
+  margin: 6px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.hero .kicker.hero-place { margin-bottom: 0; line-height: 1.1; }
 .hero-rule { margin: 14px 0 18px; }
 .brand {
   display: inline-flex;
@@ -1152,10 +1186,11 @@ h3 {
 }
 .brand-words span { display: block; }
 .brand-words span:first-child {
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 26px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
 }
 .brand-words span:last-child {
   font-size: 13px;
@@ -1236,13 +1271,45 @@ a.button[href*="leadconnectorhq.com"]:hover,
   .hero { text-align: center; justify-items: center; }
   .hero-copy { padding-left: 0; }
   .hero h1 { align-items: center; }
-  .hero-rule { margin-left: auto; margin-right: auto; }
-  .hero .lede { margin-left: auto; margin-right: auto; }
+  .hero-copy .rating-note { order: 3; justify-content: center; text-align: center; margin: 4px auto 0; }
+  .hero-rule { order: 4; margin: 14px auto 33px; }
+  .hero-media { order: 5; }
+  .hero .lede { order: 6; margin-left: auto; margin-right: auto; }
   .hero-actions { justify-content: center; }
 }
+.hero-collage {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+.hero-collage::before,
+.hero-collage::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-collage::before {
+  width: 96%;
+  height: 92%;
+  top: -4%;
+  left: -4%;
+  background: var(--sage-deep);
+  transform: rotate(-10deg);
+}
+.hero-collage::after {
+  width: 68%;
+  height: 64%;
+  bottom: -8%;
+  right: -6%;
+  background: rgba(28, 132, 148, 0.45);
+  transform: rotate(15deg);
+}
 .hero-tile {
-  border-radius: 8px;
-  background-image: url("../images/chiro-landing.jpg") !important;
+  z-index: 1;
+  border-radius: 5px;
+  background-image: url("../images/hero-photo.jpg") !important;
   animation: none !important;
   opacity: 1 !important;
   transform: none !important;

@@ -120,8 +120,8 @@ function shell({ title, description, active, body }) {
 <link rel="icon" href="${img("logo.png")}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=24">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=43">
 </head>
 <body>
 <div class="fronds" aria-hidden="true">
@@ -363,15 +363,15 @@ function home() {
   <section class="wrap hero">
     <div class="frond wind" aria-hidden="true"><img src="assets/images/leaves/leaf-3.png" alt=""></div>
     <div class="hero-copy">
-      <p class="kicker hero-place">Southam Chiropractic <span aria-hidden="true">·</span> WARWICKSHIRE</p>
-      <h1><span>Back pain?</span><span>Sore neck?</span><span class="accent">Let&rsquo;s fix it.</span></h1>
+      <p class="kicker hero-place">Warwickshire</p>
+      <h1><span>Chiropractic care</span><span class="accent">in Southam</span></h1>
+      <p class="rating-note"><span class="stars rating-stars" aria-hidden="true">★★★★★</span> 4.5 on Google (20 reviews)</p>
       <div class="hero-rule"></div>
       <p class="lede">Chiropractic care at Arundel House on Coventry Street, with a specialist interest in back and neck pain.</p>
       <div class="hero-actions"><a class="button" href="${book}" target="_blank" rel="noopener">Book an appointment</a><a class="button ghost" href="${tel}">${phone}</a></div>
     </div>
-    <figure class="hero-media" aria-label="Treatment room at Southam Chiropractic, shown as aligned photo blocks.">
-      <div class="hero-collage" aria-hidden="true"><span class="hero-tile" style="--x:0;--y:0;--w:542;--h:380"></span><span class="hero-tile" style="--x:554;--y:0;--w:265;--h:186"></span><span class="hero-tile" style="--x:554;--y:200;--w:265;--h:180"></span><span class="hero-tile" style="--x:0;--y:394;--w:265;--h:220"></span><span class="hero-tile" style="--x:277;--y:394;--w:542;--h:220"></span></div>
-      <p class="rating-note"><span class="stars rating-stars" aria-hidden="true">★★★★★</span> 4.5 on Google (20 reviews)</p>
+    <figure class="hero-media" aria-label="Illustrative chiropractic treatment photograph, shown as brick photo tiles.">
+      <div class="hero-collage" aria-hidden="true"><span class="hero-tile" style="--x:278;--y:0;--w:136;--h:110"></span><span class="hero-tile" style="--x:422;--y:0;--w:190;--h:110"></span><span class="hero-tile" style="--x:0;--y:118;--w:334;--h:122"></span><span class="hero-tile" style="--x:342;--y:118;--w:330;--h:122"></span><span class="hero-tile" style="--x:680;--y:118;--w:139;--h:122"></span><span class="hero-tile" style="--x:16;--y:248;--w:186;--h:114"></span><span class="hero-tile" style="--x:210;--y:248;--w:350;--h:114"></span><span class="hero-tile" style="--x:568;--y:248;--w:237;--h:114"></span><span class="hero-tile" style="--x:0;--y:370;--w:328;--h:120"></span><span class="hero-tile" style="--x:336;--y:370;--w:330;--h:120"></span><span class="hero-tile" style="--x:674;--y:370;--w:145;--h:120"></span><span class="hero-tile" style="--x:218;--y:498;--w:196;--h:116"></span><span class="hero-tile" style="--x:422;--y:498;--w:148;--h:116"></span></div>
     </figure>
   </section>
   ${visitsSection()}
@@ -698,28 +698,62 @@ css += `
   background: rgba(255, 255, 255, 0.94);
   border-bottom: 1px solid rgba(19, 93, 104, 0.1);
 }
-h1, h2, .display {
+h1, .display {
   font-family: "Sora", sans-serif;
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.03em;
 }
-h3 {
-  font-family: "Sora", sans-serif;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+.kicker,
+.topbar-mobile {
+  font-family: Outfit, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
-.hero h1 {
+main h2,
+main h3,
+main .visit-copy h3,
+main .step h3,
+main .enquiry-hours h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  line-height: 1.15;
+}
+main h2 { font-size: clamp(30px, 3.4vw, 42px); }
+.team-full h2,
+.review-quote h3 {
   font-family: "Sora", sans-serif;
   font-weight: 700;
-  font-size: clamp(36px, 4.2vw, 54px);
-  line-height: 1.08;
   letter-spacing: -0.03em;
-  gap: 0.1em;
-  margin-top: 6px;
+  text-transform: none;
+  color: var(--ink);
+  line-height: 1.2;
 }
-.hero .kicker.hero-place { margin-bottom: 4px; }
+.team-full h2 { font-size: clamp(28px, 2.6vw, 36px); }
+.review-quote h3 { font-size: clamp(22px, 2vw, 28px); }
+.hero h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(42px, 5vw, 64px);
+  line-height: 1.0;
+  letter-spacing: 0;
+  gap: 2px;
+  margin-top: 5px;
+}
+.hero h1 span { white-space: nowrap; }
+.hero-copy .rating-note {
+  margin: 6px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.hero .kicker.hero-place { margin-bottom: 0; line-height: 1.1; }
 .hero-rule { margin: 14px 0 18px; }
 .brand {
   display: inline-flex;
@@ -755,10 +789,11 @@ h3 {
 }
 .brand-words span { display: block; }
 .brand-words span:first-child {
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 26px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
 }
 .brand-words span:last-child {
   font-size: 13px;
@@ -839,13 +874,45 @@ a.button[href*="leadconnectorhq.com"]:hover,
   .hero { text-align: center; justify-items: center; }
   .hero-copy { padding-left: 0; }
   .hero h1 { align-items: center; }
-  .hero-rule { margin-left: auto; margin-right: auto; }
-  .hero .lede { margin-left: auto; margin-right: auto; }
+  .hero-copy .rating-note { order: 3; justify-content: center; text-align: center; margin: 4px auto 0; }
+  .hero-rule { order: 4; margin: 14px auto 33px; }
+  .hero-media { order: 5; }
+  .hero .lede { order: 6; margin-left: auto; margin-right: auto; }
   .hero-actions { justify-content: center; }
 }
+.hero-collage {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+.hero-collage::before,
+.hero-collage::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-collage::before {
+  width: 96%;
+  height: 92%;
+  top: -4%;
+  left: -4%;
+  background: var(--sage-deep);
+  transform: rotate(-10deg);
+}
+.hero-collage::after {
+  width: 68%;
+  height: 64%;
+  bottom: -8%;
+  right: -6%;
+  background: rgba(28, 132, 148, 0.45);
+  transform: rotate(15deg);
+}
 .hero-tile {
-  border-radius: 8px;
-  background-image: url("../images/chiro-landing.jpg") !important;
+  z-index: 1;
+  border-radius: 5px;
+  background-image: url("../images/hero-photo.jpg") !important;
   animation: none !important;
   opacity: 1 !important;
   transform: none !important;
