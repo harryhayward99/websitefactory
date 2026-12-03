@@ -121,7 +121,7 @@ function shell({ title, description, active, body }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=43">
+<link rel="stylesheet" href="assets/css/site.css?v=47">
 </head>
 <body>
 <div class="fronds" aria-hidden="true">
@@ -705,10 +705,12 @@ h1, .display {
   letter-spacing: -0.03em;
 }
 .kicker,
-.topbar-mobile {
+.topbar .topbar-mobile,
+.brand-words span:last-child {
   font-family: Outfit, "Segoe UI", sans-serif;
   font-size: 13px;
   font-weight: 600;
+  line-height: 1.1;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -796,12 +798,12 @@ main h2 { font-size: clamp(30px, 3.4vw, 42px); }
   letter-spacing: 0.01em;
 }
 .brand-words span:last-child {
-  font-size: 13px;
-  font-weight: 600;
   line-height: 1.05;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
   color: var(--sage-deep);
+}
+.hero .lede {
+  font-size: 15.5px;
+  line-height: 1.55;
 }
 .hero .kicker.hero-place span { margin: 0 0.35em; letter-spacing: 0; }
 .nav a, .nav summary { letter-spacing: 0.01em; }
@@ -904,8 +906,8 @@ a.button[href*="leadconnectorhq.com"]:hover,
 .hero-collage::after {
   width: 68%;
   height: 64%;
-  bottom: -8%;
-  right: -6%;
+  bottom: calc(-8% + 10px);
+  right: calc(-6% + 10px);
   background: rgba(28, 132, 148, 0.45);
   transform: rotate(15deg);
 }
@@ -913,6 +915,7 @@ a.button[href*="leadconnectorhq.com"]:hover,
   z-index: 1;
   border-radius: 5px;
   background-image: url("../images/hero-photo.jpg") !important;
+  filter: contrast(1.16) saturate(1.06);
   animation: none !important;
   opacity: 1 !important;
   transform: none !important;
