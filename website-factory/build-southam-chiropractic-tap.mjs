@@ -121,7 +121,7 @@ function shell({ title, description, active, body }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=47">
+<link rel="stylesheet" href="assets/css/site.css?v=66">
 </head>
 <body>
 <div class="fronds" aria-hidden="true">
@@ -166,6 +166,7 @@ function nav(active) {
     ${item("prices.html", "Prices", "prices")}
     ${item("faq.html", "FAQ", "faq")}
     ${item("contact.html", "Contact", "contact")}
+    <a class="nav-book button" href="${book}" target="_blank" rel="noopener">Book an appointment</a>
   </nav>`;
 }
 
@@ -224,7 +225,12 @@ function visitsSection() {
       id: "consult",
       label: "Initial Appointment",
       price: "£45",
-      points: ["Case history", "Examination of spine, joints, nerves and muscles", "30–40 minutes"],
+      points: [
+        "Full case history so we understand your symptoms, posture and day-to-day movement",
+        "Hands-on examination of the spine, joints, nerves and muscles",
+        "Clear report of findings — what we found and what treatment is suitable, with no pressure",
+        "Usually 30–40 minutes for a thorough first visit"
+      ],
       image: "review-arm.png",
       on: true
     },
@@ -232,7 +238,12 @@ function visitsSection() {
       id: "continued",
       label: "Continued Treatment",
       price: "£40",
-      points: ["Visits after the first consultation", "Follows the report of findings", "A plan discussed for your own needs"],
+      points: [
+        "Follow-up visits after your first consultation and report of findings",
+        "Targeted chiropractic adjustments shaped around your plan",
+        "Guidance on posture, movement and what to expect between appointments",
+        "Paced to your own needs rather than a fixed package"
+      ],
       image: "physio-landing.png",
       on: false
     },
@@ -240,7 +251,12 @@ function visitsSection() {
       id: "massage",
       label: "Massage",
       price: "£40",
-      points: ["Massage appointment", "Ask what is included when you book", "Book a time that suits you"],
+      points: [
+        "Dedicated massage appointment to ease muscle tension and support recovery",
+        "Useful alongside chiropractic care for back, neck and joint comfort",
+        "Ask when you book what is included and which style suits you",
+        "Choose a time that fits around evening and weekday clinic hours"
+      ],
       image: "service-tile.png",
       on: false
     }
@@ -377,9 +393,9 @@ function home() {
   ${visitsSection()}
   <section class="band paper">
     <div class="wrap method">
-      <div>
+      <div class="method-intro">
         <p class="kicker">How care works</p>
-        <h2>Listen.<br class="method-break">Examine.<br class="method-break">Adjust.</h2>
+        <h2>Listen. <br class="method-break">Examine. <br class="method-break">Adjust.</h2>
         <p class="lede" style="margin-top:14px">Clear explanations from the first visit, so you understand what is going on and what comes next.</p>
         <p class="method-book"><a class="button" href="${book}" target="_blank" rel="noopener">Book now</a></p>
       </div>
@@ -397,12 +413,12 @@ function home() {
         <div class="treat-nav" role="group" aria-label="Treatment groups">
           ${treatments.map((t, i) => `<div class="treat-item">
             <button type="button" data-treat="${t.slug}" aria-pressed="${i === 0 ? "true" : "false"}" aria-expanded="${i === 0 ? "true" : "false"}">${esc(t.name)}</button>
-            <div class="treat-panel" data-panel="${t.slug}"${i ? " hidden" : ""}><img src="${img(t.image)}" alt="${alt}"><p>${esc(t.line)}</p><a class="button" href="${t.slug}.html">Read more</a></div>
+            <div class="treat-panel" data-panel="${t.slug}"${i ? " hidden" : ""}><img src="${img(t.image)}" alt="${alt}"><p>${esc(t.line)}</p><a class="read-more" href="${t.slug}.html">Read more...</a></div>
           </div>`).join("")}
         </div>
         <div class="treat-stage">
           ${treatments.map((t, i) => `<img${i === 0 ? ' class="is-on"' : ""} data-treat="${t.slug}" src="${img(t.image)}" alt="${alt}">`).join("")}
-          ${treatments.map((t, i) => `<div class="treat-caption" data-panel="${t.slug}"${i ? " hidden" : ""}><span><strong>${esc(t.name)}</strong><br><em>${esc(t.line)}</em></span><a class="button" href="${t.slug}.html">Read more</a></div>`).join("")}
+          ${treatments.map((t, i) => `<div class="treat-caption" data-panel="${t.slug}"${i ? " hidden" : ""}><span><strong>${esc(t.name)}</strong><br><em>${esc(t.line)}</em></span><a class="read-more" href="${t.slug}.html">Read more...</a></div>`).join("")}
         </div>
       </div>
       <p class="treat-all"><a class="button ghost" href="treatments.html">All treatments</a></p>
@@ -410,13 +426,17 @@ function home() {
   </section>
   <section class="band sand">
     <div class="wrap why">
-      <figure class="why-photo"><img src="${img("chiro-landing.jpg")}" alt="Southam Chiropractic treatment room at Arundel House, Coventry Street." style="object-position:center 40%"></figure>
-      <div>
+      <div class="why-intro">
         <p class="kicker">Why Southam Chiropractic</p>
         <h2>Thorough care, clearly explained.</h2>
         <p class="why-lead">Based at Arundel House on Coventry Street, Southam Chiropractic focuses on mechanical disorders of the bones, joints and muscles — taking time to educate you on why adjustments are made and what to expect going forward.</p>
-        <p class="pull">“They go the extra mile and will educate you on why they needed to do it and what to expect going forward.”</p>
-        <p class="review-meta why-meta">Scott Ashenden · Google review</p>
+      </div>
+      <figure class="why-photo"><img src="${img("chiro-landing.jpg")}" alt="Southam Chiropractic treatment room at Arundel House, Coventry Street." style="object-position:center 40%"></figure>
+      <div class="why-aside">
+        <blockquote class="why-quote">
+          <p>“They go the extra mile and will educate you on why they needed to do it and what to expect going forward.”</p>
+          <cite>Scott Ashenden · Google review</cite>
+        </blockquote>
         <p class="why-cta"><a class="button" href="about.html">Meet the team</a></p>
       </div>
     </div>
@@ -574,9 +594,9 @@ function pricesPage() {
       <table class="price-table">
         <thead><tr><th>Visit</th><th>Detail</th><th>Fee</th></tr></thead>
         <tbody>
-          <tr><td>Initial Appointment</td><td>Case history and examination of spine, joints, nerves and muscles · 30–40 minutes</td><td>£45</td></tr>
-          <tr><td>Continued Treatment</td><td>Follow-up chiropractic visit following the report of findings</td><td>£40</td></tr>
-          <tr><td>Massage</td><td>Massage appointment · ask what is included when you book</td><td>£40</td></tr>
+          <tr><td>Initial Appointment</td><td>Case history, examination and report of findings · usually 30–40 minutes</td><td>£45</td></tr>
+          <tr><td>Continued Treatment</td><td>Follow-up adjustments and guidance after the report of findings</td><td>£40</td></tr>
+          <tr><td>Massage</td><td>Massage to ease muscle tension · ask what is included when you book</td><td>£40</td></tr>
         </tbody>
       </table>
       <p style="margin-top:24px"><a class="button" href="${book}" target="_blank" rel="noopener">Book an appointment</a></p>
@@ -709,7 +729,7 @@ h1, .display {
 .brand-words span:last-child {
   font-family: Outfit, "Segoe UI", sans-serif;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.1;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -755,8 +775,12 @@ main h2 { font-size: clamp(30px, 3.4vw, 42px); }
   align-items: center;
   gap: 6px;
 }
+.rating-note .rating-stars,
+.hero-copy .rating-note .rating-stars {
+  color: #ff8100;
+}
 .hero .kicker.hero-place { margin-bottom: 0; line-height: 1.1; }
-.hero-rule { margin: 14px 0 18px; }
+.hero-rule { margin: 14px auto 18px; }
 .brand {
   display: inline-flex;
   align-items: center;
@@ -863,13 +887,19 @@ a.button[href*="leadconnectorhq.com"]:hover,
   height: 44px;
   padding: 0;
   border-radius: 50%;
-  background: var(--sage-deep);
-  color: #fff;
+  border: 1px solid color-mix(in srgb, var(--sage-deep) 28%, transparent);
+  background: transparent;
+  color: var(--sage-deep);
   text-decoration: none;
   flex: none;
+  box-sizing: border-box;
 }
 .header-call svg { display: block; width: 19px; height: 19px; }
-.header-call:hover { background: #0e4650; }
+.header-call:hover {
+  background: transparent;
+  color: #0e4650;
+  border-color: color-mix(in srgb, var(--sage-deep) 48%, transparent);
+}
 @media (max-width: 980px) {
   .whatsapp-fab { display: none; }
   .header-call { display: inline-flex; }
@@ -930,12 +960,404 @@ a.button[href*="leadconnectorhq.com"]:hover,
   transform: none;
 }
 .frond img { opacity: 0.16; }
+.site-footer {
+  background: var(--sage-deep);
+  color: #e7f2f4;
+}
+.footer-tag,
+.footer-clinics span,
+.footer-muted,
+.footer-base {
+  color: #b7d0d4;
+}
+.visit-show {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+}
+.visit-copy {
+  position: relative;
+  z-index: 1;
+  padding: 24px;
+  background: #fff;
+  box-shadow: 0 16px 28px rgba(16, 42, 46, 0.18);
+}
+.visit-visual {
+  margin: 0;
+  border-radius: 22px 22px 0 0;
+  overflow: hidden;
+  min-height: 0;
+  height: 100%;
+  background: #fff;
+  box-shadow: inset 0 22px 32px -10px rgba(16, 42, 46, 0.35);
+}
+.visit-visual img {
+  display: block;
+  border-radius: 22px 22px 0 0;
+  min-height: 280px;
+  height: 100%;
+}
+@media (max-width: 980px) {
+  .visit-show.is-on {
+    grid-template-rows: auto 1fr;
+  }
+  .visit-visual,
+  .visit-visual img {
+    min-height: 240px;
+  }
+}
+@media (max-width: 640px) {
+  .visit-copy {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .visit-copy ul {
+    width: 100%;
+    justify-items: center;
+  }
+  .visit-copy li {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    padding-left: 0;
+    text-align: left;
+  }
+  .visit-copy li::before {
+    position: static;
+    top: auto;
+    flex: none;
+    margin-top: 0.55em;
+  }
+  .visit-copy .button {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+@media (min-width: 981px) {
+  .visit-copy {
+    padding: 28px 24px 28px 28px;
+  }
+  .visit-visual,
+  .visit-visual img {
+    min-height: 100%;
+  }
+}
+.step b {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.step h3 {
+  font-size: 26px;
+}
+a.read-more {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  min-height: 0;
+  color: var(--sage-deep);
+  font: 700 15px/1.4 Outfit, "Segoe UI", sans-serif;
+  text-decoration: none;
+}
+a.read-more:hover {
+  color: #0e4650;
+  background: none;
+  transform: none;
+  text-decoration: underline;
+}
+.why {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-areas:
+    "intro photo"
+    "aside photo";
+  gap: 18px 48px;
+  align-items: start;
+}
+.why-intro { grid-area: intro; }
+.why-aside { grid-area: aside; align-self: end; }
+.why-photo { grid-area: photo; }
+.why-lead {
+  margin: 14px 0 0;
+  max-width: 38rem;
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+.why-quote {
+  margin: 0;
+  padding: 18px 0 2px 18px;
+  border-left: 3px solid var(--accent);
+}
+.why-quote p {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.why-quote cite {
+  display: block;
+  margin-top: 12px;
+  font-family: Outfit, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.why-cta { margin: 22px 0 0; }
+.why-photo {
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  min-height: 0;
+  height: 100%;
+  min-height: 420px;
+  background: color-mix(in srgb, var(--sand) 70%, #fff);
+}
+.why-photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+}
+@media (max-width: 980px) {
+  .why {
+    grid-template-columns: 1fr !important;
+    grid-template-areas:
+      "intro"
+      "photo"
+      "aside" !important;
+    gap: 18px;
+  }
+  .why > div {
+    display: block !important;
+  }
+  .why .kicker,
+  .why h2,
+  .why-lead,
+  .why-photo,
+  .why .pull,
+  .why-quote,
+  .why-meta,
+  .why-cta,
+  .why-intro,
+  .why-aside {
+    order: initial !important;
+  }
+  .why-meta { display: block !important; }
+  .why-photo {
+    margin: 2px 0;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+  }
+  .why-photo img {
+    min-height: 0;
+    height: 100%;
+    aspect-ratio: 16 / 10;
+  }
+  .why-lead { margin-top: 12px; font-size: 15.5px; }
+  .why-quote {
+    margin-top: 4px;
+    padding: 14px 0 0 14px;
+  }
+  .why-quote p {
+    font-size: clamp(20px, 5.6vw, 26px);
+    line-height: 1.3;
+  }
+  .why-cta { margin-top: 20px; }
+}
+@media (max-width: 980px) {
+  .method-intro {
+    display: contents;
+  }
+  .method > .kicker { order: 1; }
+  .method > h2 { order: 2; }
+  .method > .lede { order: 3; }
+  .method > .steps { order: 4; }
+  .method > .method-book {
+    order: 5;
+    margin: 22px 0 0;
+  }
+}
+@media (max-width: 640px) {
+  .step h3 {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+}
+main .kicker:has(+ h1),
+main .kicker:has(+ h2) {
+  margin-bottom: 0;
+}
+main .kicker:has(+ h1)::after,
+main .kicker:has(+ h2)::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 3px;
+  margin: 12px 0 14px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  transform-origin: left;
+}
+main .kicker + h1,
+main .kicker + h2 {
+  margin-top: 0;
+}
+.hero .kicker:has(+ h1)::after {
+  display: none;
+}
+main .kicker:has(+ h1)::after,
+main .kicker:has(+ h2)::after {
+  margin-left: 0;
+  margin-right: auto;
+}
+.nav-book { display: none; }
+body.nav-open { overflow: hidden; }
+@media (max-width: 980px) {
+  .menu-toggle {
+    min-width: 72px;
+    border-color: color-mix(in srgb, var(--sage-deep) 22%, transparent);
+    background: #fff;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .site-header.is-open .menu-toggle {
+    background: var(--sage-deep);
+    border-color: var(--sage-deep);
+    color: #fff;
+  }
+  .site-header.is-open .nav {
+    display: grid;
+    gap: 4px;
+    top: calc(100% + 10px);
+    left: 14px;
+    right: 14px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 24px 56px rgba(19, 93, 104, 0.18);
+    max-height: min(78svh, 620px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    animation: southam-nav-drop .22s ease both;
+  }
+  .site-header.is-open .nav > a,
+  .site-header.is-open .nav > details > summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .site-header.is-open .nav > a:hover,
+  .site-header.is-open .nav > details > summary:hover,
+  .site-header.is-open .nav > a[aria-current="page"] {
+    background: color-mix(in srgb, var(--sand) 72%, #fff);
+    color: var(--sage-deep);
+  }
+  .site-header.is-open .nav details {
+    border-radius: 14px;
+  }
+  .site-header.is-open .nav details[open] {
+    background: color-mix(in srgb, var(--sand) 55%, #fff);
+  }
+  .site-header.is-open .nav details[open] > summary {
+    font-weight: 600;
+    color: var(--sage-deep);
+  }
+  .site-header.is-open .nav .menu {
+    display: grid;
+    gap: 2px;
+    margin: 0 0 8px;
+    padding: 0 8px 8px 12px;
+    border-left: 0;
+  }
+  .site-header.is-open .nav .menu a {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--body);
+  }
+  .site-header.is-open .nav .menu a:hover {
+    background: #fff;
+    color: var(--sage-deep);
+  }
+  .site-header.is-open .nav-book.button {
+    display: inline-flex;
+    width: 100%;
+    margin-top: 8px;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: #ff8100;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .site-header.is-open .nav-book.button:hover {
+    background: #e67400;
+    color: #fff;
+  }
+}
+@keyframes southam-nav-drop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header.is-open .nav { animation: none; }
+}
 `;
 writeFileSync(join(root, "assets/css/site.css"), css);
 
 // Adapt JS
 let js = readFileSync("public/preview/sophies-sports-massage/assets/js/site.js", "utf8");
 js = js.replace("call Sophie.", "call Southam Chiropractic.");
+js = js.replace(
+  `toggle.addEventListener("click", () => {
+    const open = header.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.textContent = open ? "Close" : "Menu";
+  });`,
+  `const setOpen = (open) => {
+    header.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.textContent = open ? "Close" : "Menu";
+    document.body.classList.toggle("nav-open", open);
+  };
+  toggle.addEventListener("click", () => setOpen(!header.classList.contains("is-open")));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && header.classList.contains("is-open")) setOpen(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (!header.classList.contains("is-open")) return;
+    if (header.contains(event.target)) return;
+    setOpen(false);
+  });`
+);
 js += `
 (() => {
   const targets = document.querySelectorAll(
