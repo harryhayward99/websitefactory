@@ -1412,7 +1412,7 @@ writeFileSync(join(root, "status.json"), `${JSON.stringify({
   contentHash,
   demo: true,
   message: "Second demo for Southam Chiropractic on TAP Clinics studio layout. Do not regenerate.",
-  updatedAt: "2026-12-03"
+  updatedAt: "2026-12-08"
 }, null, 2)}\n`);
 
 console.log(`Wrote ${Object.keys(pages).length} pages to ${root}`);
