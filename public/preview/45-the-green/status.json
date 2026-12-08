@@ -4,12 +4,10 @@
   "sheetStatus": "Preview ready",
   "previewPath": "/preview/45-the-green/index.html",
   "template": {
-    "id": "care-modern",
+    "id": "next-demo",
     "version": "1.0.0"
   },
-  "instructionsVersion": "ae687e71ca74ed5e",
-  "contentHash": "45dbcdbe148e449da582e4f61357225bf4728368f28aedfeb45670479f6089c4",
-  "demo": false,
-  "message": "",
-  "updatedAt": "2026-10-27T13:25:10.931Z"
+  "demo": true,
+  "message": "Served via iframe from https://45thegreen.vercel.app/",
+  "updatedAt": "2026-12-08T16:24:00.000Z"
 }
