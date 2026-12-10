@@ -112,3 +112,44 @@ if (window.matchMedia("(hover: hover)").matches) {
   );
   targets.forEach((el) => io.observe(el));
 })();
+
+(() => {
+  const syncMore = (quote) => {
+    const body = quote.querySelector(".review-body");
+    const btn = quote.querySelector(".quote-more");
+    if (!body || !btn) return;
+    const expanded = quote.classList.contains("is-expanded");
+    if (expanded) {
+      btn.hidden = false;
+      btn.textContent = "Read less";
+      btn.setAttribute("aria-expanded", "true");
+      return;
+    }
+    btn.textContent = "Read more";
+    btn.setAttribute("aria-expanded", "false");
+    btn.hidden = body.scrollHeight <= body.clientHeight + 1;
+  };
+  document.querySelectorAll(".review-board").forEach((board) => {
+    const quotes = [...board.querySelectorAll(".review-quote")];
+    quotes.forEach((quote) => {
+      const btn = quote.querySelector(".quote-more");
+      btn?.addEventListener("click", () => {
+        quote.classList.toggle("is-expanded");
+        syncMore(quote);
+      });
+    });
+    const refresh = () => {
+      quotes.forEach((quote) => {
+        if (!quote.classList.contains("is-on")) quote.classList.remove("is-expanded");
+        syncMore(quote);
+      });
+    };
+    board.addEventListener("click", (event) => {
+      if (event.target.closest(".review-pick, .review-prev, .review-next")) {
+        requestAnimationFrame(refresh);
+      }
+    });
+    window.addEventListener("resize", refresh);
+    refresh();
+  });
+})();

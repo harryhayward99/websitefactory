@@ -32,7 +32,7 @@
   "business": {
     "name": { "value": "Southam Chiropractic", "sourceId": "website" },
     "location": { "value": "Southam", "sourceId": "contact" },
-    "phone": { "value": "01926 298 102", "sourceId": "contact" },
+    "phone": { "value": "07727 713545", "sourceId": "contact" },
     "address": { "value": "Arundel House, 50 Coventry Street, Southam, CV47 0EP", "sourceId": "contact" },
     "website": { "value": "https://southam-chiropractic.co.uk/", "sourceId": "website" },
     "hours": { "value": "Monday, Tuesday and Thursday 10:00–20:00, Friday 10:00–16:00, Wednesday, Saturday and Sunday closed.", "sourceId": "contact" }

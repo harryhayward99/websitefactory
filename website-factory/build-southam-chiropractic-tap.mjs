@@ -5,11 +5,11 @@ import { createHash } from "node:crypto";
 const slug = "southam-chiropractic-studio";
 const root = `public/preview/${slug}`;
 const assetsSrc = "public/factory-assets/clients/southam-chiropractic";
-const phone = "01926 298 102";
-const tel = "tel:+441926298102";
-const mobile = "07793 503 523";
-const mobileTel = "tel:+447793503523";
-const whatsapp = "https://wa.me/447793503523";
+const phone = "07727 713545";
+const tel = "tel:+447727713545";
+const mobile = "07727 713545";
+const mobileTel = "tel:+447727713545";
+const whatsapp = "https://wa.me/447727713545";
 const email = "info@southam-chiropractic.co.uk";
 const book = "https://sites.leadconnectorhq.com/preview/WHkgQHLkvRmVwW4JhJPz?notrack=true";
 const checked = "3 December 2026";
@@ -25,7 +25,7 @@ const treatments = [
     detail: "Back pain is one of the conditions this practice regularly sees. Chiropractic, as the clinic describes it, is concerned with mechanical disorders of the bones, joints and muscles, including the back.",
     price: "Initial appointment £65 · Continued treatment £45",
     points: "Listed by the clinic · Specialist interest in back pain · Part of a wider look at physical wellbeing",
-    image: "chiro-landing.png"
+    image: "service-tile.png"
   },
   {
     slug: "neck-pain",
@@ -95,7 +95,7 @@ const reviews = [
 const faqs = [
   ["What happens at the first appointment?", "Your initial appointment takes 30–40 minutes and includes a full case history and an examination of the spine, joints, nerves and muscles, followed by a clear report of findings."],
   ["What conditions do you see?", "Common conditions we encounter include back pain, neck pain, headaches and migraines, sciatica, joint pain, muscle pain and spasm, shoulder pain and pelvic pain."],
-  ["How do I book?", `Use the Book buttons on this page, call the clinic on ${phone} (or mobile ${mobile}), or email ${email}.`],
+  ["How do I book?", `Use the Book buttons on this page, call the clinic on ${phone}, or email ${email}.`],
   ["Where is the clinic and is there parking?", `We are at ${address}. There is free parking behind the clinic and often spaces right at the front.`],
   ["What are the opening times?", "Monday, Tuesday and Thursday 10:00–20:00, and Friday 10:00–16:00. Wednesday, Saturday and Sunday are closed."]
 ];
@@ -121,7 +121,7 @@ function shell({ title, description, active, body }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=67">
+<link rel="stylesheet" href="assets/css/site.css?v=83">
 </head>
 <body>
 <div class="fronds" aria-hidden="true">
@@ -149,7 +149,7 @@ ${body}
 ${footer()}
 <div class="mobile-book"><a class="button" href="${book}" target="_blank" rel="noopener">Book</a><a class="button ghost" href="${whatsapp}" target="_blank" rel="noopener">WhatsApp</a></div>
 <a class="whatsapp-fab" href="${whatsapp}" target="_blank" rel="noopener" aria-label="WhatsApp Southam Chiropractic"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
-<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
 </body>
 </html>`;
 }
@@ -166,7 +166,6 @@ function nav(active) {
     ${item("prices.html", "Prices", "prices")}
     ${item("faq.html", "FAQ", "faq")}
     ${item("contact.html", "Contact", "contact")}
-    <a class="nav-book button" href="${book}" target="_blank" rel="noopener">Book an appointment</a>
   </nav>`;
 }
 
@@ -182,6 +181,9 @@ function footer() {
           <a class="button footer-cta" href="${book}" target="_blank" rel="noopener">Book an appointment</a>
           <a class="footer-phone" href="${tel}">${phone}</a>
         </div>
+        <a class="footer-badge" href="https://www.gcc-uk.org/" target="_blank" rel="noopener">
+          <img src="${img("gcc-registered.png")}" alt="General Chiropractic Council registered">
+        </a>
       </div>
       <div class="footer-cols">
         <div>
@@ -194,7 +196,6 @@ function footer() {
           <h2>Contact</h2>
           <ul>
             <li><a href="${tel}">${phone}</a></li>
-            <li><a href="${mobileTel}">${mobile}</a></li>
             <li><a href="mailto:${email}">${email}</a></li>
             <li class="footer-muted">Mon, Tue, Thu 10:00–20:00</li>
             <li class="footer-muted">Fri 10:00–16:00 · Wed, Sat, Sun closed</li>
@@ -231,7 +232,7 @@ function visitsSection() {
         "Clear report of findings — what we found and what treatment is suitable, with no pressure",
         "Usually 30–40 minutes for a thorough first visit"
       ],
-      image: "review-arm.png",
+      image: "review-arm.png?v=2",
       on: true
     },
     {
@@ -301,7 +302,7 @@ function reviewsSection(id = "reviews") {
           ${reviews.map((review, index) => `<figure class="review-photo${index === 0 ? " is-on" : ""}"${index ? ' aria-hidden="true"' : ""}><img src="${img(review.image)}" alt="${alt}"></figure>`).join("")}
         </div>
         <div class="review-quotes">
-          ${reviews.map((review, index) => `<article class="review-quote${index === 0 ? " is-on" : ""}"${index ? ' aria-hidden="true"' : ""}><p class="flag">Google review · ${esc(review.date)}</p><h3>${esc(review.name)}</h3><p class="review-stars" aria-label="5 stars">★★★★★</p><p>${esc(review.quote)}</p></article>`).join("")}
+          ${reviews.map((review, index) => `<article class="review-quote${index === 0 ? " is-on" : ""}"${index ? ' aria-hidden="true"' : ""}><p class="flag">Google review · ${esc(review.date)}</p><h3>${esc(review.name)}</h3><p class="review-stars" aria-label="5 stars">★★★★★</p><p class="review-body">${esc(review.quote)}</p><button class="quote-more" type="button" hidden>Read more</button></article>`).join("")}
         </div>
         <div class="review-nav">
           <button class="review-prev" type="button" aria-label="Previous review"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3.2 5.2 8 10 12.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -517,24 +518,24 @@ function treatmentsIndex() {
 }
 
 function aboutPage() {
-  const personNote = "Patients name Alun and Adam in their Google reviews. The clinic website does not publish surnames or registration numbers, so none are shown here.";
+  const personNote = "Adam works with patients at Southam Chiropractic in Arundel House. He takes time to listen, explain why an adjustment is needed, and set out what to expect next — thorough, no-pressure care for back pain, neck pain and related joint or muscle concerns.";
   return shell({
     title: "About | Southam Chiropractic",
     description: "About Southam Chiropractic at Arundel House, 50 Coventry Street, Southam.",
     active: "about",
     body: `
-  <section class="wrap page-hero">
-    <p class="kicker">About</p>
-    <h1>Southam Chiropractic</h1>
-  </section>
-  <section class="band">
-    <div class="wrap split-page">
-      <div class="prose">
-        <p>Southam Chiropractic is based at Arundel House on Coventry Street in Southam, with free parking behind the clinic and often right at the front.</p>
-        <p>Chiropractic is concerned with mechanical disorders of the bones, joints and muscles, with a specialist interest in back pain and neck pain. From your first consultation through continued care, everything is explained clearly.</p>
-        <p><a class="button" href="${book}" target="_blank" rel="noopener">Book an appointment</a></p>
+  <section class="band about-intro">
+    <div class="wrap">
+      <p class="kicker">About</p>
+      <h1>Southam Chiropractic</h1>
+      <div class="split-page about-split">
+        <div class="prose">
+          <p>Southam Chiropractic is based at Arundel House on Coventry Street in Southam, with free parking behind the clinic and often right at the front.</p>
+          <p>Chiropractic is concerned with mechanical disorders of the bones, joints and muscles, with a specialist interest in back pain and neck pain. From your first consultation through continued care, everything is explained clearly.</p>
+          <p><a class="button" href="${book}" target="_blank" rel="noopener">Book an appointment</a></p>
+        </div>
+        <figure class="frame"><img src="${img("chiro-landing.jpg")}" alt="Southam Chiropractic treatment room at Arundel House, Coventry Street."></figure>
       </div>
-      <figure class="frame"><img src="${img("chiro-landing.jpg")}" alt="Southam Chiropractic treatment room at Arundel House, Coventry Street."></figure>
     </div>
   </section>
   <section class="band sand">
@@ -542,14 +543,6 @@ function aboutPage() {
       <p class="kicker">Our specialists</p>
       <h2>Meet the team</h2>
       <div class="team-full" style="margin-top:28px;display:grid;gap:28px">
-        <article>
-          <img src="${img("portrait-a.png")}" alt="${alt}">
-          <div>
-            <h2>Alun</h2>
-            <p class="leave">Chiropractor</p>
-            <p style="margin-top:14px">${personNote}</p>
-          </div>
-        </article>
         <article>
           <img src="${img("portrait-b.png")}" alt="${alt}">
           <div>
@@ -636,7 +629,7 @@ function contactPage() {
   <header class="wrap page-hero contact-hero">
     <p class="kicker">Contact</p>
     <h1>Talk to the clinic.</h1>
-    <p class="lede">Book online for the fastest route, or send a note and we will confirm a time that suits you.</p>
+    <p class="lede">Book online or give us a call. Prefer to write? Send a short enquiry below and we will confirm a time that suits you.</p>
   </header>
   <div class="wrap contact-layout">
     <form class="contact-form" data-contact-form action="#book" method="post" id="book">
@@ -720,10 +713,28 @@ css += `
   border-bottom: 1px solid rgba(19, 93, 104, 0.1);
 }
 h1, .display {
-  font-family: "Sora", sans-serif;
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+.page-hero h1 {
+  font-size: clamp(34px, 4vw, 48px);
+}
+.about-intro {
+  padding-top: 48px;
+}
+.about-intro h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.15;
+  letter-spacing: 0;
+  max-width: 16em;
+  margin: 0;
+}
+.about-split {
+  margin-top: 18px;
 }
 .kicker,
 .topbar .topbar-mobile,
@@ -750,15 +761,39 @@ main .enquiry-hours h3 {
 main h2 { font-size: clamp(30px, 3.4vw, 42px); }
 .team-full h2,
 .review-quote h3 {
-  font-family: "Sora", sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0;
   text-transform: none;
   color: var(--ink);
-  line-height: 1.2;
+  line-height: 1.15;
 }
 .team-full h2 { font-size: clamp(28px, 2.6vw, 36px); }
 .review-quote h3 { font-size: clamp(22px, 2vw, 28px); }
+@media (max-width: 980px) {
+  .team-full article {
+    justify-items: stretch;
+    text-align: left;
+  }
+  .team-full article img {
+    width: 100%;
+    max-width: none;
+    height: 220px;
+    margin: 0;
+    border-radius: 18px;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .team-full article > div {
+    display: block;
+    text-align: left;
+  }
+}
+@media (max-width: 640px) {
+  .team-full article img {
+    height: 200px;
+  }
+}
 .hero h1 {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 600;
@@ -781,7 +816,7 @@ main h2 { font-size: clamp(30px, 3.4vw, 42px); }
   color: #ff8100;
 }
 .hero .kicker.hero-place { margin-bottom: 0; line-height: 1.1; }
-.hero-rule { margin: 14px auto 18px; }
+.hero-rule { margin: 14px 0 18px; }
 .brand {
   display: inline-flex;
   align-items: center;
@@ -971,6 +1006,20 @@ a.button[href*="leadconnectorhq.com"]:hover,
 .footer-base {
   color: #b7d0d4;
 }
+.footer-badge {
+  display: inline-block;
+  margin-top: 22px;
+  line-height: 0;
+}
+.footer-badge img {
+  display: block;
+  width: min(220px, 100%);
+  height: auto;
+}
+.footer-badge:hover {
+  opacity: 0.92;
+  text-decoration: none;
+}
 .visit-show {
   padding: 0;
   gap: 0;
@@ -1003,18 +1052,19 @@ a.button[href*="leadconnectorhq.com"]:hover,
 }
 .visit-visual {
   margin: 0;
-  border-radius: 22px 22px 0 0;
+  border-radius: 0 22px 22px 0;
   overflow: hidden;
   min-height: 0;
   height: 100%;
-  background: #fff;
+  background: #fff !important;
   box-shadow: inset 0 22px 32px -10px rgba(16, 42, 46, 0.35);
 }
 .visit-visual img {
   display: block;
-  border-radius: 22px 22px 0 0;
+  border-radius: 0 22px 22px 0;
   min-height: 280px;
   height: 100%;
+  background: #fff;
 }
 @media (max-width: 980px) {
   .visit-show.is-on {
@@ -1023,6 +1073,7 @@ a.button[href*="leadconnectorhq.com"]:hover,
   .visit-visual,
   .visit-visual img {
     min-height: 240px;
+    border-radius: 0 0 22px 22px;
   }
 }
 @media (max-width: 640px) {
@@ -1199,6 +1250,16 @@ a.read-more:hover {
   .why-cta { margin-top: 20px; }
 }
 @media (max-width: 980px) {
+  .contact-layout {
+    display: grid;
+  }
+  .contact-side {
+    display: contents;
+  }
+  .contact-card { order: 1; }
+  .contact-form { order: 2; }
+  .contact-hours { order: 3; }
+  .contact-photo { order: 4; }
   .method-intro {
     display: contents;
   }
@@ -1210,6 +1271,87 @@ a.read-more:hover {
     order: 5;
     margin: 22px 0 0;
   }
+  .review-photos {
+    position: absolute !important;
+    top: 20px !important;
+    left: 18px !important;
+    width: 52px;
+    height: 52px;
+    margin: 0;
+  }
+  .review-quote.is-on {
+    padding-top: 2px !important;
+  }
+  .review-quote h3 {
+    order: 1;
+    display: block !important;
+    min-height: 0 !important;
+    margin: 0 0 6px 68px !important;
+    padding-top: 2px;
+    line-height: 1.2 !important;
+  }
+  .review-quote .review-stars,
+  .review-quote > .stars {
+    order: 2;
+    display: block !important;
+    margin: 0 0 18px 68px !important;
+  }
+  .review-quote > .review-body {
+    order: 3;
+    -webkit-line-clamp: 10;
+  }
+  .review-quote > .quote-more {
+    order: 4;
+    margin-top: 12px;
+  }
+  .review-quote .flag {
+    order: 5;
+  }
+}
+.review-quote > .review-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 8;
+}
+.review-quote.is-expanded > .review-body {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.review-quotes:has(.review-quote.is-on.is-expanded) {
+  height: auto;
+}
+.review-quote.is-on.is-expanded {
+  position: relative;
+  inset: auto;
+  height: auto;
+  overflow: visible;
+}
+button.quote-more {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--sage-deep);
+  font: 700 13px/1.4 Outfit, "Segoe UI", sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  text-decoration: none;
+}
+button.quote-more:hover {
+  color: #0e4650;
+  text-decoration: underline;
 }
 @media (max-width: 640px) {
   .step h3 {
@@ -1244,7 +1386,6 @@ main .kicker:has(+ h2)::after {
   margin-left: 0;
   margin-right: auto;
 }
-.nav-book { display: none; }
 body.nav-open { overflow: hidden; }
 @media (max-width: 980px) {
   .menu-toggle {
@@ -1322,23 +1463,6 @@ body.nav-open { overflow: hidden; }
     background: #fff;
     color: var(--sage-deep);
   }
-  .site-header.is-open .nav-book.button {
-    display: inline-flex;
-    width: 100%;
-    margin-top: 8px;
-    justify-content: center;
-    min-height: 48px;
-    padding: 12px 22px;
-    border-radius: 999px;
-    background: #ff8100;
-    color: #fff;
-    font-size: 15px;
-    font-weight: 600;
-  }
-  .site-header.is-open .nav-book.button:hover {
-    background: #e67400;
-    color: #fff;
-  }
 }
 @keyframes southam-nav-drop {
   from { opacity: 0; transform: translateY(-8px); }
@@ -1394,6 +1518,47 @@ js += `
     { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
   );
   targets.forEach((el) => io.observe(el));
+})();
+
+(() => {
+  const syncMore = (quote) => {
+    const body = quote.querySelector(".review-body");
+    const btn = quote.querySelector(".quote-more");
+    if (!body || !btn) return;
+    const expanded = quote.classList.contains("is-expanded");
+    if (expanded) {
+      btn.hidden = false;
+      btn.textContent = "Read less";
+      btn.setAttribute("aria-expanded", "true");
+      return;
+    }
+    btn.textContent = "Read more";
+    btn.setAttribute("aria-expanded", "false");
+    btn.hidden = body.scrollHeight <= body.clientHeight + 1;
+  };
+  document.querySelectorAll(".review-board").forEach((board) => {
+    const quotes = [...board.querySelectorAll(".review-quote")];
+    quotes.forEach((quote) => {
+      const btn = quote.querySelector(".quote-more");
+      btn?.addEventListener("click", () => {
+        quote.classList.toggle("is-expanded");
+        syncMore(quote);
+      });
+    });
+    const refresh = () => {
+      quotes.forEach((quote) => {
+        if (!quote.classList.contains("is-on")) quote.classList.remove("is-expanded");
+        syncMore(quote);
+      });
+    };
+    board.addEventListener("click", (event) => {
+      if (event.target.closest(".review-pick, .review-prev, .review-next")) {
+        requestAnimationFrame(refresh);
+      }
+    });
+    window.addEventListener("resize", refresh);
+    refresh();
+  });
 })();
 `;
 writeFileSync(join(root, "assets/js/site.js"), js);
