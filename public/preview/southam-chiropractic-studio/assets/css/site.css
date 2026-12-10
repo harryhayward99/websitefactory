@@ -1361,6 +1361,22 @@ a.button[href*="leadconnectorhq.com"]:hover,
   background: #fff;
   box-shadow: 0 16px 28px rgba(16, 42, 46, 0.18);
 }
+.visit-price {
+  margin: 8px 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(28px, 3vw, 34px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--sage-deep);
+}
+.visit-rail .rail-label {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 1;
+  text-align: center;
+  line-height: 1.25;
+}
 .visit-visual {
   margin: 0;
   border-radius: 22px 22px 0 0;

@@ -23,7 +23,7 @@ const treatments = [
     name: "Back pain",
     line: "A common reason people see a chiropractor. Southam Chiropractic has a specialist interest in back pain.",
     detail: "Back pain is one of the conditions this practice regularly sees. Chiropractic, as the clinic describes it, is concerned with mechanical disorders of the bones, joints and muscles, including the back.",
-    price: "Initial appointment £45 · Continued treatment £40",
+    price: "Initial appointment £65 · Continued treatment £45",
     points: "Listed by the clinic · Specialist interest in back pain · Part of a wider look at physical wellbeing",
     image: "chiro-landing.png"
   },
@@ -32,7 +32,7 @@ const treatments = [
     name: "Neck pain",
     line: "Neck pain is a common chiropractic concern, and this practice names it as a specialist interest.",
     detail: "The clinic has a specialist interest in neck pain as well as back pain, and lists neck pain among the conditions it regularly sees in practice.",
-    price: "Initial appointment £45 · Continued treatment £40",
+    price: "Initial appointment £65 · Continued treatment £45",
     points: "Listed by the clinic · Specialist interest in neck pain · Discussed at the initial consultation",
     image: "physio-landing.png"
   },
@@ -41,7 +41,7 @@ const treatments = [
     name: "Headaches and migraines",
     line: "Headaches and migraines are among the conditions chiropractors are often asked about, and this clinic lists them.",
     detail: "Headaches and migraines appear on the clinic's own list of conditions that have a significant effect on people's lives. What is suitable is discussed after the initial consultation.",
-    price: "Initial appointment £45 · Continued treatment £40",
+    price: "Initial appointment £65 · Continued treatment £45",
     points: "Listed by the clinic · Raised at the first visit · Clear plan before treatment",
     image: "service-tile.png"
   },
@@ -50,7 +50,7 @@ const treatments = [
     name: "Sciatica",
     line: "Sciatica is a common reason to see a chiropractor, and it is on this clinic's condition list.",
     detail: "Sciatica is listed by Southam Chiropractic among the conditions regularly seen in practice. The first visit includes a case history and an examination of the spine, joints, nerves and muscles.",
-    price: "Initial appointment £45 · Continued treatment £40",
+    price: "Initial appointment £65 · Continued treatment £45",
     points: "Listed by the clinic · Examination of spine, joints, nerves and muscles · Report of findings",
     image: "review-shoulder.png"
   },
@@ -59,7 +59,7 @@ const treatments = [
     name: "Joint and muscle pain",
     line: "Joint pain, muscle pain and spasm are common chiropractic concerns, and this clinic lists all three.",
     detail: "The clinic lists joint pain, muscle pain and spasm, shoulder pain and pelvic pain. Treatment is tailored around your history, examination and goals.",
-    price: "Initial appointment £45 · Continued treatment £40",
+    price: "Initial appointment £65 · Continued treatment £45",
     points: "Joint pain · Muscle pain and spasm · Shoulder and pelvic pain also listed",
     image: "service-tile-2.png"
   }
@@ -121,7 +121,7 @@ function shell({ title, description, active, body }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=66">
+<link rel="stylesheet" href="assets/css/site.css?v=67">
 </head>
 <body>
 <div class="fronds" aria-hidden="true">
@@ -224,7 +224,7 @@ function visitsSection() {
     {
       id: "consult",
       label: "Initial Appointment",
-      price: "£45",
+      price: "£65",
       points: [
         "Full case history so we understand your symptoms, posture and day-to-day movement",
         "Hands-on examination of the spine, joints, nerves and muscles",
@@ -237,7 +237,7 @@ function visitsSection() {
     {
       id: "continued",
       label: "Continued Treatment",
-      price: "£40",
+      price: "£45",
       points: [
         "Follow-up visits after your first consultation and report of findings",
         "Targeted chiropractic adjustments shaped around your plan",
@@ -248,14 +248,14 @@ function visitsSection() {
       on: false
     },
     {
-      id: "massage",
-      label: "Massage",
-      price: "£40",
+      id: "package",
+      label: "Package Deal",
+      price: "£220",
       points: [
-        "Dedicated massage appointment to ease muscle tension and support recovery",
-        "Useful alongside chiropractic care for back, neck and joint comfort",
-        "Ask when you book what is included and which style suits you",
-        "Choose a time that fits around evening and weekday clinic hours"
+        "Six appointments for £220",
+        "Save £70 compared with one initial appointment (£65) and five continued treatments (£45 each)",
+        "A straightforward way to plan a short course of care",
+        "Ask when you book how the six visits are scheduled"
       ],
       image: "service-tile.png",
       on: false
@@ -269,12 +269,13 @@ function visitsSection() {
       </div>
       <div class="visit-board" data-stat="consult">
         <div class="visit-rails" role="tablist" aria-label="Visit prices">
-          ${cards.map((card) => `<button class="visit-rail" type="button" role="tab" data-stat="${card.id}" aria-pressed="${card.on ? "true" : "false"}"><span class="rail-label">${esc(card.label)}</span><span class="rail-price">${esc(card.price)}</span></button>`).join("")}
+          ${cards.map((card) => `<button class="visit-rail" type="button" role="tab" data-stat="${card.id}" aria-pressed="${card.on ? "true" : "false"}"><span class="rail-label">${esc(card.label)}</span></button>`).join("")}
         </div>
         <div class="visit-stage">
           ${cards.map((card) => `<div class="visit-show${card.on ? " is-on" : ""}" data-stat="${card.id}">
             <div class="visit-copy">
               <h3>${esc(card.label)}</h3>
+              <p class="visit-price">${esc(card.price)}</p>
               <ul>${card.points.map((point) => `<li>${esc(point)}</li>`).join("")}</ul>
               <a class="button" href="${book}" target="_blank" rel="noopener">Book</a>
             </div>
@@ -360,7 +361,7 @@ function enquirySection({ compact = false } = {}) {
           <label>Last name<input name="last" autocomplete="family-name" placeholder="Enter last name"></label>
           <label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
           <label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="Enter a phone number"></label>
-          <label class="span">Message<textarea name="message" placeholder="Type message here..."></textarea></label>
+          <label class="span">Message<textarea name="message" placeholder="e.g. I’ve had lower back pain for a few weeks and would like to book an initial appointment."></textarea></label>
         </div>
         <div class="enquiry-actions"><button class="enquiry-submit" type="submit">Send enquiry</button></div>
         <p class="form-note">This preview form does not submit.</p>
@@ -587,16 +588,16 @@ function pricesPage() {
   <section class="wrap page-hero">
     <p class="kicker">Prices</p>
     <h1>Visit prices.</h1>
-    <p class="lede" style="margin-top:16px">An initial appointment, continued treatment and massage. The clinic website says treatments start from £30; the itemised figures below were supplied for this preview.</p>
+    <p class="lede" style="margin-top:16px">An initial appointment, continued treatment and a six-visit package deal. The clinic website says treatments start from £30; the itemised figures below were supplied for this preview.</p>
   </section>
   <section class="band">
     <div class="wrap">
       <table class="price-table">
         <thead><tr><th>Visit</th><th>Detail</th><th>Fee</th></tr></thead>
         <tbody>
-          <tr><td>Initial Appointment</td><td>Case history, examination and report of findings · usually 30–40 minutes</td><td>£45</td></tr>
-          <tr><td>Continued Treatment</td><td>Follow-up adjustments and guidance after the report of findings</td><td>£40</td></tr>
-          <tr><td>Massage</td><td>Massage to ease muscle tension · ask what is included when you book</td><td>£40</td></tr>
+          <tr><td>Initial Appointment</td><td>Case history, examination and report of findings · usually 30–40 minutes</td><td>£65</td></tr>
+          <tr><td>Continued Treatment</td><td>Follow-up adjustments and guidance after the report of findings</td><td>£45</td></tr>
+          <tr><td>Package Deal</td><td>Six appointments · save £70 versus one initial (£65) and five continued treatments (£45 each)</td><td>£220</td></tr>
         </tbody>
       </table>
       <p style="margin-top:24px"><a class="button" href="${book}" target="_blank" rel="noopener">Book an appointment</a></p>
@@ -643,7 +644,7 @@ function contactPage() {
       <label>Last name<input name="last" autocomplete="family-name" required></label>
       <label>Email<input name="email" type="email" autocomplete="email" required></label>
       <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
-      <label class="span">Message<textarea name="message" required placeholder="How can Southam Chiropractic help?"></textarea></label>
+      <label class="span">Message<textarea name="message" required placeholder="e.g. I’ve had lower back pain for a few weeks and would like to book an initial appointment."></textarea></label>
       <button class="button" type="submit">Send enquiry</button>
       <p class="form-note">This preview form does not submit. Or call <a href="${tel}">${phone}</a>.</p>
     </form>
@@ -983,6 +984,22 @@ a.button[href*="leadconnectorhq.com"]:hover,
   padding: 24px;
   background: #fff;
   box-shadow: 0 16px 28px rgba(16, 42, 46, 0.18);
+}
+.visit-price {
+  margin: 8px 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(28px, 3vw, 34px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--sage-deep);
+}
+.visit-rail .rail-label {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 1;
+  text-align: center;
+  line-height: 1.25;
 }
 .visit-visual {
   margin: 0;

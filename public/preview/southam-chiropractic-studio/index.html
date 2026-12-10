@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=66">
+<link rel="stylesheet" href="assets/css/site.css?v=67">
 </head>
 <body>
 <div class="fronds" aria-hidden="true">
@@ -67,12 +67,13 @@
       </div>
       <div class="visit-board" data-stat="consult">
         <div class="visit-rails" role="tablist" aria-label="Visit prices">
-          <button class="visit-rail" type="button" role="tab" data-stat="consult" aria-pressed="true"><span class="rail-label">Initial Appointment</span><span class="rail-price">£45</span></button><button class="visit-rail" type="button" role="tab" data-stat="continued" aria-pressed="false"><span class="rail-label">Continued Treatment</span><span class="rail-price">£40</span></button><button class="visit-rail" type="button" role="tab" data-stat="massage" aria-pressed="false"><span class="rail-label">Massage</span><span class="rail-price">£40</span></button>
+          <button class="visit-rail" type="button" role="tab" data-stat="consult" aria-pressed="true"><span class="rail-label">Initial Appointment</span></button><button class="visit-rail" type="button" role="tab" data-stat="continued" aria-pressed="false"><span class="rail-label">Continued Treatment</span></button><button class="visit-rail" type="button" role="tab" data-stat="package" aria-pressed="false"><span class="rail-label">Package Deal</span></button>
         </div>
         <div class="visit-stage">
           <div class="visit-show is-on" data-stat="consult">
             <div class="visit-copy">
               <h3>Initial Appointment</h3>
+              <p class="visit-price">£65</p>
               <ul><li>Full case history so we understand your symptoms, posture and day-to-day movement</li><li>Hands-on examination of the spine, joints, nerves and muscles</li><li>Clear report of findings — what we found and what treatment is suitable, with no pressure</li><li>Usually 30–40 minutes for a thorough first visit</li></ul>
               <a class="button" href="https://sites.leadconnectorhq.com/preview/WHkgQHLkvRmVwW4JhJPz?notrack=true" target="_blank" rel="noopener">Book</a>
             </div>
@@ -80,14 +81,16 @@
           </div><div class="visit-show" data-stat="continued">
             <div class="visit-copy">
               <h3>Continued Treatment</h3>
+              <p class="visit-price">£45</p>
               <ul><li>Follow-up visits after your first consultation and report of findings</li><li>Targeted chiropractic adjustments shaped around your plan</li><li>Guidance on posture, movement and what to expect between appointments</li><li>Paced to your own needs rather than a fixed package</li></ul>
               <a class="button" href="https://sites.leadconnectorhq.com/preview/WHkgQHLkvRmVwW4JhJPz?notrack=true" target="_blank" rel="noopener">Book</a>
             </div>
             <figure class="visit-visual"><img src="assets/images/physio-landing.png" alt="Illustrative treatment photograph. Not a photograph of Southam Chiropractic staff or premises."></figure>
-          </div><div class="visit-show" data-stat="massage">
+          </div><div class="visit-show" data-stat="package">
             <div class="visit-copy">
-              <h3>Massage</h3>
-              <ul><li>Dedicated massage appointment to ease muscle tension and support recovery</li><li>Useful alongside chiropractic care for back, neck and joint comfort</li><li>Ask when you book what is included and which style suits you</li><li>Choose a time that fits around evening and weekday clinic hours</li></ul>
+              <h3>Package Deal</h3>
+              <p class="visit-price">£220</p>
+              <ul><li>Six appointments for £220</li><li>Save £70 compared with one initial appointment (£65) and five continued treatments (£45 each)</li><li>A straightforward way to plan a short course of care</li><li>Ask when you book how the six visits are scheduled</li></ul>
               <a class="button" href="https://sites.leadconnectorhq.com/preview/WHkgQHLkvRmVwW4JhJPz?notrack=true" target="_blank" rel="noopener">Book</a>
             </div>
             <figure class="visit-visual"><img src="assets/images/service-tile.png" alt="Illustrative treatment photograph. Not a photograph of Southam Chiropractic staff or premises."></figure>
@@ -203,7 +206,7 @@
           <label>Last name<input name="last" autocomplete="family-name" placeholder="Enter last name"></label>
           <label>Email<input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
           <label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="Enter a phone number"></label>
-          <label class="span">Message<textarea name="message" placeholder="Type message here..."></textarea></label>
+          <label class="span">Message<textarea name="message" placeholder="e.g. I’ve had lower back pain for a few weeks and would like to book an initial appointment."></textarea></label>
         </div>
         <div class="enquiry-actions"><button class="enquiry-submit" type="submit">Send enquiry</button></div>
         <p class="form-note">This preview form does not submit.</p>
