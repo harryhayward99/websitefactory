@@ -1513,6 +1513,54 @@ h2,
   display: none;
 }
 
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.compare-card {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.compare-card img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.compare-label {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  margin: 0;
+  padding: 0.4rem 0.7rem;
+  background: rgba(26, 25, 23, 0.82);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.compare-label--after {
+  background: var(--accent);
+}
+
+@media (max-width: 720px) {
+  .compare {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-card img {
+    aspect-ratio: 1;
+  }
+}
+
 /* Process */
 .process-list {
   display: grid;

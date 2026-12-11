@@ -1,4 +1,6 @@
 # Parley factory handover
+Updated 2026-12-11. Darby House studio includes the supplied bathroom and kitchen photographs. The same kitchen is labelled Before and After on the homepage and the projects page. Live: https://demos.parleysystems.com/preview/darby-house-studio/projects.html#before-after.
+
 
 Updated 2026-12-10. Southam Chiropractic studio polish pushed to the live demo host: visit prices Initial £65 / Continued £45 / Package Deal £220; phone/WhatsApp 07727 713545; nav Book CTA removed; hero-rule left-aligned on desktop; review quotes clamp with Read more; About lists Adam only with clinic-voice bio; contact mobile order card→form→hours→photo; GCC Registered badge in footer; Back pain treatment image uses `service-tile.png`. CSS cache `?v=83`. Live: `https://demos.parleysystems.com/preview/southam-chiropractic-studio/index.html`.
 
